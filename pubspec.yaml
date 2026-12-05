@@ -1,0 +1,67 @@
+name: gir_puzzle
+description: "ગીરની પઝલ | Gir Puzzle — interactive wildlife puzzles for Gujarat Tourism, Sasan Gir."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  shared_preferences: ^2.5.6
+  audioplayers: ^6.8.1
+  window_manager: ^0.4.3
+  flutter_svg: ^2.5.1
+  intl: ^0.20.3
+  cupertino_ui: ^1.1.7
+
+dev_dependencies:
+  fake_async: ^1.3.3
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/puzzles/
+    - assets/art/animals/
+    - assets/art/props/
+    - assets/art/scenes/
+    - assets/audio/
+    - assets/brand/
+    - assets/data/
+  fonts:
+    - family: Jost
+      fonts:
+        - asset: assets/fonts/Jost-Regular.ttf
+          weight: 400
+    - family: Baloo
+      fonts:
+        - asset: assets/fonts/BalooLatin-Regular.ttf
+        - asset: assets/fonts/BalooLatin-Bold.ttf
+          weight: 700
+    - family: BalooGu
+      fonts:
+        - asset: assets/fonts/BalooGujarati-Regular.ttf
+        - asset: assets/fonts/BalooGujarati-Bold.ttf
+          weight: 700
+    - family: BalooHi
+      fonts:
+        - asset: assets/fonts/Baloo2-Regular.ttf
+        - asset: assets/fonts/Baloo2-Bold.ttf
+          weight: 700
+    - family: NotoGu
+      fonts:
+        - asset: assets/fonts/NotoSansGujarati-Regular.ttf
+        - asset: assets/fonts/NotoSansGujarati-Bold.ttf
+          weight: 700

@@ -1,0 +1,696 @@
+{
+ "version": 1,
+ "reviewNote": "DRAFT CONTENT: every animal has verified=false. English facts are general-knowledge statements; Gujarati names/translations need native + forest-department review before public release.",
+ "animals": [
+  {
+   "id": "lion",
+   "en": "Asiatic Lion",
+   "gu": "એશિયાઈ સિંહ",
+   "scientific": "Panthera leo persica",
+   "descEn": "A powerful big cat that lives in prides. Gir is its only wild home in the world.",
+   "descGu": "શક્તિશાળી મોટી બિલાડી, જે ટોળામાં રહે છે. દુનિયામાં તેનું એકમાત્ર જંગલી ઘર ગીર છે.",
+   "habitats": [
+    "woodland",
+    "grassland",
+    "scrub"
+   ],
+   "diet": [
+    "prey"
+   ],
+   "facts": [
+    {
+     "en": "Gir is the only place in the world where wild Asiatic lions live.",
+     "gu": "દુનિયામાં જંગલી એશિયાઈ સિંહો ફક્ત ગીરમાં જ રહે છે.",
+     "hi": "गिर दुनिया की एकमात्र जगह है जहाँ जंगली एशियाई सिंह रहते हैं।"
+    },
+    {
+     "en": "Asiatic lions have a long fold of skin along their belly.",
+     "gu": "એશિયાઈ સિંહના પેટ નીચે ચામડીની લાંબી ગડી હોય છે.",
+     "hi": "एशियाई सिंहों के पेट के नीचे त्वचा की एक लंबी तह होती है।"
+    }
+   ],
+   "footprint": {
+    "kind": "bigCat",
+    "tipEn": "A lion's pad print is large and round, and the claws do not show because cats keep them tucked in.",
+    "tipGu": "સિંહના પગની છાપ મોટી અને ગોળ હોય છે, અને નખ દેખાતા નથી કારણ કે બિલાડી જાતિના પ્રાણીઓ નખ અંદર રાખે છે.",
+    "tipHi": "शेर के पंजे का निशान बड़ा और गोल होता है, और नाखून दिखाई नहीं देते क्योंकि बिल्ली-परिवार के जानवर नाखून अंदर छिपाकर रखते हैं।"
+   },
+   "sound": "lion.wav",
+   "verified": false,
+   "hi": "एशियाई सिंह",
+   "descHi": "एक शक्तिशाली बड़ी बिल्ली जो झुंड में रहती है। गिर दुनिया में इसका एकमात्र जंगली घर है।",
+   "mainFood": "prey"
+  },
+  {
+   "id": "leopard",
+   "en": "Indian Leopard",
+   "gu": "દીપડો",
+   "scientific": "Panthera pardus fusca",
+   "descEn": "A graceful, spotted cat that hunts quietly and rests high on tree branches.",
+   "descGu": "ડાઘાવાળી સુંદર બિલાડી, જે શાંતિથી શિકાર કરે છે અને ઝાડની ડાળી પર આરામ કરે છે.",
+   "habitats": [
+    "woodland",
+    "rocky",
+    "scrub"
+   ],
+   "diet": [
+    "prey",
+    "smallPrey"
+   ],
+   "facts": [
+    {
+     "en": "Leopards are strong climbers and often rest on tree branches.",
+     "gu": "દીપડા સારા ચડનાર છે અને ઘણીવાર ઝાડની ડાળી પર આરામ કરે છે.",
+     "hi": "तेंदुए पेड़ पर चढ़ने में माहिर होते हैं और अक्सर डालियों पर आराम करते हैं।"
+    },
+    {
+     "en": "A leopard's spots are shaped like rosettes.",
+     "gu": "દીપડાના ડાઘા ફૂલ જેવા ગોળાકાર હોય છે.",
+     "hi": "तेंदुए के धब्बे गुलाब के फूल जैसे आकार के होते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "cat",
+    "tipEn": "A leopard's print is smaller and neater than a lion's, with four toes and no claw marks.",
+    "tipGu": "દીપડાની છાપ સિંહ કરતાં નાની અને ચોખ્ખી હોય છે, ચાર આંગળીઓ સાથે અને નખના નિશાન વગર.",
+    "tipHi": "तेंदुए का पदचिह्न शेर से छोटा और साफ़-सुथरा होता है, इसमें चार उँगलियाँ होती हैं और नाखूनों के निशान नहीं होते।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "भारतीय तेंदुआ",
+   "descHi": "एक सुंदर, चित्तीदार बिल्ली जो चुपचाप शिकार करती है और पेड़ की ऊँची डालियों पर आराम करती है।",
+   "mainFood": "prey"
+  },
+  {
+   "id": "chital",
+   "en": "Spotted Deer (Chital)",
+   "gu": "ચિતલ",
+   "scientific": "Axis axis",
+   "descEn": "A graceful deer with white spots that stays in herds and watches out for danger.",
+   "descGu": "સફેદ ટપકાંવાળું સુંદર હરણ, જે ટોળામાં રહે છે અને ભય પર નજર રાખે છે.",
+   "habitats": [
+    "woodland",
+    "grassland"
+   ],
+   "diet": [
+    "grass",
+    "leaves",
+    "fruit",
+    "flowers"
+   ],
+   "facts": [
+    {
+     "en": "Chital keep their white spots all their lives.",
+     "gu": "ચિતલ જીવનભર પોતાના સફેદ ટપકાં રાખે છે.",
+     "hi": "चीतल के सफ़ेद धब्बे जीवन भर बने रहते हैं।"
+    },
+    {
+     "en": "Chital and langurs often feed together and warn each other of danger.",
+     "gu": "ચિતલ અને લંગૂર ઘણીવાર સાથે ખાય છે અને ભયની એકબીજાને ચેતવણી આપે છે.",
+     "hi": "चीतल और लंगूर अक्सर साथ चरते हैं और एक-दूसरे को ख़तरे की चेतावनी देते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "hoof",
+    "tipEn": "Deer have two-toed hooves, so their tracks look like two neat halves.",
+    "tipGu": "હરણના પગમાં બે ખરી હોય છે, તેથી તેના નિશાન બે સુઘડ ભાગ જેવા દેખાય છે.",
+    "tipHi": "हिरणों के खुर दो भागों वाले होते हैं, इसलिए उनके निशान दो साफ़ आधे हिस्सों जैसे दिखते हैं।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "चित्तीदार हिरण (चीतल)",
+   "descHi": "सफ़ेद धब्बों वाला सुंदर हिरण, जो झुंड में रहता है और ख़तरे पर नज़र रखता है।",
+   "mainFood": "grass"
+  },
+  {
+   "id": "sambar",
+   "en": "Sambar Deer",
+   "gu": "સાબર",
+   "scientific": "Rusa unicolor",
+   "descEn": "One of the largest deer of India, dark brown and strong, that loves forest and water.",
+   "descGu": "ભારતના સૌથી મોટા હરણોમાંનું એક, ઘેરા રંગનું અને મજબૂત, જે જંગલ અને પાણી પસંદ કરે છે.",
+   "habitats": [
+    "woodland",
+    "rocky",
+    "water"
+   ],
+   "diet": [
+    "leaves",
+    "grass",
+    "fruit"
+   ],
+   "facts": [
+    {
+     "en": "Sambar are among the largest deer in India.",
+     "gu": "સાબર ભારતના સૌથી મોટા હરણોમાંનું એક છે.",
+     "hi": "सांभर भारत के सबसे बड़े हिरणों में गिने जाते हैं।"
+    },
+    {
+     "en": "Sambar stags grow big antlers and shed them every year.",
+     "gu": "નર સાબર મોટા શિંગડા ઉગાડે છે અને દર વર્ષે ખેરવે છે.",
+     "hi": "नर सांभर के बड़े सींग उगते हैं और वे हर साल उन्हें गिरा देते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "hoof",
+    "tipEn": "A sambar's hoof print is large and deep, with two pointed halves.",
+    "tipGu": "સાબરના ખરીના નિશાન મોટા અને ઊંડા હોય છે, બે અણીદાર ભાગ સાથે.",
+    "tipHi": "सांभर के खुर का निशान बड़ा और गहरा होता है, जिसके दो नुकीले हिस्से होते हैं।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "सांभर हिरण",
+   "descHi": "भारत के सबसे बड़े हिरणों में से एक, गहरा भूरा और मज़बूत, जिसे जंगल और पानी पसंद है।",
+   "mainFood": "leaves"
+  },
+  {
+   "id": "nilgai",
+   "en": "Nilgai",
+   "gu": "નીલગાય",
+   "scientific": "Boselaphus tragocamelus",
+   "descEn": "Asia's largest antelope, tall and strong, grazing in open grassland and scrub.",
+   "descGu": "એશિયાનું સૌથી મોટું કાળિયાર, ઊંચું અને મજબૂત, ખુલ્લા ઘાસ અને ઝાડીમાં ચરે છે.",
+   "habitats": [
+    "grassland",
+    "scrub"
+   ],
+   "diet": [
+    "grass",
+    "leaves"
+   ],
+   "facts": [
+    {
+     "en": "The nilgai is the largest antelope in Asia.",
+     "gu": "નીલગાય એશિયાનું સૌથી મોટું કાળિયાર છે.",
+     "hi": "नीलगाय एशिया का सबसे बड़ा मृग है।"
+    },
+    {
+     "en": "Adult male nilgai turn bluish-grey, which gives them their name.",
+     "gu": "પુખ્ત નર નીલગાય વાદળી-રાખોડી રંગના થાય છે, તેથી તેનું નામ પડ્યું છે.",
+     "hi": "वयस्क नर नीलगाय नीले-स्लेटी रंग के हो जाते हैं, इसी से उनका नाम पड़ा है।"
+    }
+   ],
+   "footprint": {
+    "kind": "hoof",
+    "tipEn": "Nilgai tracks are broad, rounded two-toed hoof prints.",
+    "tipGu": "નીલગાયના નિશાન પહોળા અને ગોળ બે ખરીવાળા હોય છે.",
+    "tipHi": "नीलगाय के निशान चौड़े, गोल और दो खुरों वाले होते हैं।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "नीलगाय",
+   "descHi": "एशिया का सबसे बड़ा मृग, ऊँचा और मज़बूत, जो खुले घास के मैदानों और झाड़ियों में चरता है।",
+   "mainFood": "grass"
+  },
+  {
+   "id": "hyena",
+   "en": "Striped Hyena",
+   "gu": "ઝરખ",
+   "scientific": "Hyaena hyaena",
+   "descEn": "A shy night-time animal with a striped coat that cleans up leftovers in the forest.",
+   "descGu": "પટ્ટાવાળી ચામડીનું શરમાળ રાત્રિચર પ્રાણી, જે જંગલમાં બચેલો ખોરાક સાફ કરે છે.",
+   "habitats": [
+    "rocky",
+    "scrub",
+    "grassland"
+   ],
+   "diet": [
+    "carrion",
+    "smallPrey",
+    "fruit"
+   ],
+   "facts": [
+    {
+     "en": "Striped hyenas are mostly active at night.",
+     "gu": "ઝરખ મોટાભાગે રાત્રે સક્રિય હોય છે.",
+     "hi": "धारीदार लकड़बग्घे ज़्यादातर रात में सक्रिय रहते हैं।"
+    },
+    {
+     "en": "Striped hyenas help keep the forest clean by eating leftovers.",
+     "gu": "ઝરખ બચેલો ખોરાક ખાઈને જંગલ સ્વચ્છ રાખવામાં મદદ કરે છે.",
+     "hi": "धारीदार लकड़बग्घे बचा हुआ खाना खाकर जंगल को साफ़ रखने में मदद करते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "canid",
+    "tipEn": "Hyena tracks show four toes with claw marks, like a dog's but with a sloping back pad.",
+    "tipGu": "ઝરખના નિશાનમાં નખ સાથે ચાર આંગળીઓ દેખાય છે, કૂતરા જેવા પણ પાછળનો ગાદી ઢળતો હોય છે.",
+    "tipHi": "लकड़बग्घे के निशान में नाखूनों के निशान के साथ चार उँगलियाँ दिखती हैं, कुत्ते जैसे, पर पीछे का पंजा ढलान वाला होता है।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "धारीदार लकड़बग्घा",
+   "descHi": "धारीदार खाल वाला शर्मीला रात्रिचर जानवर, जो जंगल में बचा-खुचा खाना साफ़ करता है।",
+   "mainFood": "carrion"
+  },
+  {
+   "id": "peafowl",
+   "en": "Indian Peafowl",
+   "gu": "મોર",
+   "scientific": "Pavo cristatus",
+   "descEn": "India's national bird. The male spreads a shimmering tail of feathers to dance.",
+   "descGu": "ભારતનું રાષ્ટ્રીય પક્ષી. નર ચમકતી પીંછાની પૂંછ ફેલાવીને નાચે છે.",
+   "habitats": [
+    "woodland",
+    "scrub",
+    "grassland"
+   ],
+   "diet": [
+    "seeds",
+    "insects",
+    "fruit"
+   ],
+   "facts": [
+    {
+     "en": "The peacock is the national bird of India.",
+     "gu": "મોર ભારતનું રાષ્ટ્રીય પક્ષી છે.",
+     "hi": "मोर भारत का राष्ट्रीय पक्षी है।"
+    },
+    {
+     "en": "Peafowl sleep high in trees to stay safe at night.",
+     "gu": "મોર રાત્રે સલામત રહેવા ઝાડ પર ઊંચે સૂઈ જાય છે.",
+     "hi": "मोर रात में सुरक्षित रहने के लिए पेड़ों पर ऊँचाई पर सोते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "bird",
+    "tipEn": "A peafowl leaves a three-toed track pointing forward and one toe pointing back.",
+    "tipGu": "મોરના નિશાનમાં ત્રણ આંગળીઓ આગળ અને એક આંગળી પાછળ તરફ હોય છે.",
+    "tipHi": "मोर के निशान में तीन उँगलियाँ आगे की ओर और एक पीछे की ओर होती है।"
+   },
+   "sound": "peacock.wav",
+   "verified": false,
+   "hi": "भारतीय मोर",
+   "descHi": "भारत का राष्ट्रीय पक्षी। नर नाचने के लिए अपनी चमकदार पूँछ के पंख फैलाता है।",
+   "mainFood": "seeds"
+  },
+  {
+   "id": "langur",
+   "en": "Grey Langur",
+   "gu": "લંગૂર",
+   "scientific": "Semnopithecus",
+   "descEn": "A long-tailed monkey with a dark face that lives in troops and eats mostly leaves.",
+   "descGu": "કાળા ચહેરા અને લાંબી પૂંછડીવાળો વાંદરો, જે ટોળામાં રહે છે અને મોટે ભાગે પાંદડાં ખાય છે.",
+   "habitats": [
+    "woodland",
+    "rocky"
+   ],
+   "diet": [
+    "fruit",
+    "leaves",
+    "flowers"
+   ],
+   "facts": [
+    {
+     "en": "Langurs mostly eat leaves, but also fruits and flowers.",
+     "gu": "લંગૂર મોટે ભાગે પાંદડાં ખાય છે, પણ ફળ અને ફૂલ પણ ખાય છે.",
+     "hi": "लंगूर ज़्यादातर पत्तियाँ खाते हैं, पर फल और फूल भी खाते हैं।"
+    },
+    {
+     "en": "Langurs live in troops and sleep in trees.",
+     "gu": "લંગૂર ટોળામાં રહે છે અને ઝાડ પર સૂવે છે.",
+     "hi": "लंगूर झुंड में रहते हैं और पेड़ों पर सोते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "primate",
+    "tipEn": "Langur tracks look like tiny hands, with long fingers and a thumb.",
+    "tipGu": "લંગૂરના નિશાન નાના હાથ જેવા દેખાય છે, લાંબી આંગળીઓ અને અંગૂઠા સાથે.",
+    "tipHi": "लंगूर के निशान छोटे हाथों जैसे दिखते हैं, जिनमें लंबी उँगलियाँ और अँगूठा होता है।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "भूरा लंगूर",
+   "descHi": "काले चेहरे और लंबी पूँछ वाला बंदर, जो झुंड में रहता है और ज़्यादातर पत्तियाँ खाता है।",
+   "mainFood": "fruit"
+  },
+  {
+   "id": "mugger",
+   "en": "Crocodile",
+   "gu": "મગર",
+   "scientific": "Crocodylus palustris",
+   "descEn": "A strong reptile of rivers and lakes that rests on warm rocks in the sun.",
+   "descGu": "નદી અને તળાવનું મજબૂત સરિસૃપ, જે તડકામાં ગરમ પથ્થરો પર આરામ કરે છે.",
+   "habitats": [
+    "water",
+    "grassland"
+   ],
+   "diet": [
+    "fish",
+    "smallPrey"
+   ],
+   "facts": [
+    {
+     "en": "Mugger crocodiles bask on warm river rocks to heat their bodies.",
+     "gu": "મગર શરીર ગરમ કરવા નદીના ગરમ પથ્થરો પર તડકો લે છે.",
+     "hi": "मगर अपने शरीर को गर्म करने के लिए नदी की गर्म चट्टानों पर धूप सेंकते हैं।"
+    },
+    {
+     "en": "Muggers live in fresh water such as rivers and lakes.",
+     "gu": "મગર નદી અને તળાવ જેવા મીઠા પાણીમાં રહે છે.",
+     "hi": "मगर नदियों और झीलों जैसे मीठे पानी में रहते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "reptile",
+    "tipEn": "A mugger's track shows five long toes in front and a wavy line where its tail dragged.",
+    "tipGu": "મગરના નિશાનમાં આગળ પાંચ લાંબી આંગળીઓ અને પૂંછડી ઘસડાયાની લહેરિયું રેખા દેખાય છે.",
+    "tipHi": "मगर के निशान में आगे पाँच लंबी उँगलियाँ और पूँछ घिसटने की लहरदार रेखा दिखती है।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "मगरमच्छ (मगर)",
+   "descHi": "नदियों और झीलों का ताक़तवर सरीसृप, जो धूप में गर्म चट्टानों पर आराम करता है।",
+   "mainFood": "fish"
+  },
+  {
+   "id": "jackal",
+   "en": "Golden Jackal",
+   "gu": "સોનેરી શિયાળ",
+   "scientific": "Canis aureus",
+   "descEn": "A clever, golden-furred wild dog that calls with a long howl at dusk.",
+   "descGu": "હોંશિયાર, સોનેરી રુંવાટીવાળું જંગલી કૂતરું, જે સાંજે લાંબી લાળી નાખે છે.",
+   "habitats": [
+    "grassland",
+    "scrub",
+    "woodland"
+   ],
+   "diet": [
+    "smallPrey",
+    "carrion",
+    "fruit",
+    "insects"
+   ],
+   "facts": [
+    {
+     "en": "Golden jackals eat many kinds of food, from fruit to small animals.",
+     "gu": "સોનેરી શિયાળ ફળથી લઈને નાના પ્રાણીઓ સુધી ઘણા પ્રકારનો ખોરાક ખાય છે.",
+     "hi": "सुनहरे सियार फल से लेकर छोटे जानवरों तक कई तरह का भोजन खाते हैं।"
+    },
+    {
+     "en": "Jackals often howl together at dusk.",
+     "gu": "શિયાળ સાંજે ઘણીવાર સાથે લાળી નાખે છે.",
+     "hi": "सियार अक्सर शाम को एक साथ हूक लगाते हैं।"
+    }
+   ],
+   "footprint": {
+    "kind": "canid",
+    "tipEn": "Jackal tracks show four toes with claw marks, in a neat oval.",
+    "tipGu": "શિયાળના નિશાનમાં નખ સાથે ચાર આંગળીઓ સુઘડ અંડાકારમાં દેખાય છે.",
+    "tipHi": "सियार के निशान में नाखूनों के निशान के साथ चार उँगलियाँ, साफ़ अंडाकार आकार में, दिखती हैं।"
+   },
+   "sound": null,
+   "verified": false,
+   "hi": "सुनहरा सियार",
+   "descHi": "सुनहरे बालों वाला चतुर जंगली कुत्ता, जो शाम ढलते ही लंबी हूक लगाता है।",
+   "mainFood": "smallPrey"
+  }
+ ],
+ "foods": [
+  {
+   "id": "grass",
+   "en": "Grass",
+   "gu": "ઘાસ",
+   "hi": "घास"
+  },
+  {
+   "id": "leaves",
+   "en": "Leaves",
+   "gu": "પાંદડાં",
+   "hi": "पत्तियाँ"
+  },
+  {
+   "id": "fruit",
+   "en": "Wild fruit",
+   "gu": "જંગલી ફળ",
+   "hi": "जंगली फल"
+  },
+  {
+   "id": "flowers",
+   "en": "Flowers",
+   "gu": "ફૂલ",
+   "hi": "फूल"
+  },
+  {
+   "id": "seeds",
+   "en": "Seeds",
+   "gu": "બીજ",
+   "hi": "बीज"
+  },
+  {
+   "id": "insects",
+   "en": "Insects",
+   "gu": "જીવજંતુ",
+   "hi": "कीड़े-मकोड़े"
+  },
+  {
+   "id": "fish",
+   "en": "Fish",
+   "gu": "માછલી",
+   "hi": "मछली"
+  },
+  {
+   "id": "prey",
+   "en": "Deer & antelope",
+   "gu": "હરણ અને કાળિયાર",
+   "hi": "हिरण और मृग"
+  },
+  {
+   "id": "smallPrey",
+   "en": "Small animals",
+   "gu": "નાના પ્રાણીઓ",
+   "hi": "छोटे जानवर"
+  },
+  {
+   "id": "carrion",
+   "en": "Leftovers",
+   "gu": "બચેલો ખોરાક",
+   "hi": "बचा हुआ खाना"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "lion",
+   "asset": "assets/puzzles/lion.webp",
+   "en": "Asiatic Lion",
+   "gu": "એશિયાઈ સિંહ",
+   "animals": [
+    "lion"
+   ],
+   "hi": "एशियाई सिंह"
+  },
+  {
+   "id": "leopard",
+   "asset": "assets/puzzles/leopard.jpg",
+   "en": "Indian Leopard",
+   "gu": "દીપડો",
+   "animals": [
+    "leopard"
+   ],
+   "hi": "भारतीय तेंदुआ"
+  },
+  {
+   "id": "peacock",
+   "asset": "assets/puzzles/peacock.jpg",
+   "en": "Peafowl & Chital",
+   "gu": "મોર અને ચિતલ",
+   "animals": [
+    "peafowl",
+    "chital"
+   ],
+   "hi": "मोर और चीतल"
+  },
+  {
+   "id": "river",
+   "asset": "assets/puzzles/river.jpg",
+   "en": "Mugger & Langurs",
+   "gu": "મગર અને લંગૂર",
+   "animals": [
+    "mugger",
+    "langur"
+   ],
+   "hi": "मगर और लंगूर"
+  },
+  {
+   "id": "chinkara",
+   "asset": "assets/puzzles/chinkara.jpg",
+   "en": "Chinkara (Indian Gazelle)",
+   "gu": "ચિંકારા",
+   "hi": "चिंकारा",
+   "animals": [],
+   "facts": [
+    {
+     "en": "The chinkara is a small, graceful gazelle that can run very fast across dry grassland.",
+     "gu": "ચિંકારા એક નાનું, સુંદર પ્રાણી છે, જે સૂકા ઘાસિયા મેદાનમાં બહુ ઝડપથી દોડી શકે છે.",
+     "hi": "चिंकारा एक छोटा, सुंदर हिरण-जैसा जानवर है जो सूखे घास के मैदान में बहुत तेज़ दौड़ सकता है।"
+    },
+    {
+     "en": "Chinkara can go a long time without drinking, getting water from the plants they eat.",
+     "gu": "ચિંકારા લાંબા સમય સુધી પાણી પીધા વિના રહી શકે છે; તેઓ ખાતા છોડમાંથી પાણી મેળવે છે.",
+     "hi": "चिंकारा बिना पानी पिए लंबे समय तक रह सकते हैं; वे जो पौधे खाते हैं उन्हीं से पानी पा लेते हैं।"
+    }
+   ]
+  },
+  {
+   "id": "chousingha",
+   "asset": "assets/puzzles/chousingha.jpg",
+   "en": "Four-horned Antelope & Hoopoe",
+   "gu": "ચૌશિંગા અને હુદહુદ",
+   "hi": "चौसिंगा और हुदहुद",
+   "animals": [],
+   "facts": [
+    {
+     "en": "The four-horned antelope is the only antelope with four horns. Only the males have them.",
+     "gu": "ચૌશિંગા એવું પ્રાણી છે જેને ચાર શિંગડાં હોય છે. શિંગડાં ફક્ત નરને જ હોય છે.",
+     "hi": "चौसिंगा ऐसा मृग है जिसके चार सींग होते हैं। सींग केवल नर के होते हैं।"
+    },
+    {
+     "en": "It is shy and likes to stay near water in open woodland.",
+     "gu": "તે શરમાળ છે અને ખુલ્લા જંગલમાં પાણી પાસે રહેવાનું પસંદ કરે છે.",
+     "hi": "यह शर्मीला होता है और खुले जंगल में पानी के पास रहना पसंद करता है।"
+    }
+   ]
+  },
+  {
+   "id": "hyena",
+   "asset": "assets/puzzles/hyena.jpg",
+   "en": "Striped Hyena",
+   "gu": "ઝરખ",
+   "hi": "धारीदार लकड़बग्घा",
+   "animals": [
+    "hyena"
+   ]
+  },
+  {
+   "id": "porcupine",
+   "asset": "assets/puzzles/porcupine.jpg",
+   "en": "Indian Crested Porcupine",
+   "gu": "શાહુડી",
+   "hi": "साही",
+   "animals": [],
+   "facts": [
+    {
+     "en": "A porcupine's sharp quills warn enemies to stay away.",
+     "gu": "શાહુડીના તીક્ષ્ણ કાંટા દુશ્મનોને દૂર રહેવાની ચેતવણી આપે છે.",
+     "hi": "साही के नुकीले काँटे दुश्मनों को दूर रहने की चेतावनी देते हैं।"
+    },
+    {
+     "en": "Porcupines come out mostly at night to dig for roots and fruit.",
+     "gu": "શાહુડી મોટે ભાગે રાત્રે બહાર નીકળે છે અને મૂળ તથા ફળ શોધે છે.",
+     "hi": "साही ज़्यादातर रात में निकलती है और जड़ें व फल ढूँढती है।"
+    }
+   ]
+  },
+  {
+   "id": "rustycat",
+   "asset": "assets/puzzles/rustycat.jpg",
+   "en": "Rusty-spotted Cat",
+   "gu": "કાટરંગી ટપકાંવાળી બિલાડી",
+   "hi": "जंग-रंगी चित्तीदार बिल्ली",
+   "animals": [],
+   "facts": [
+    {
+     "en": "The rusty-spotted cat is one of the smallest wild cats in the world.",
+     "gu": "કાટરંગી ટપકાંવાળી બિલાડી દુનિયાની સૌથી નાની જંગલી બિલાડીઓમાંની એક છે.",
+     "hi": "जंग-रंगी चित्तीदार बिल्ली दुनिया की सबसे छोटी जंगली बिल्लियों में से एक है।"
+    },
+    {
+     "en": "It is a good climber and hunts small animals, mostly at night.",
+     "gu": "તે સારી રીતે ચડી શકે છે અને મોટે ભાગે રાત્રે નાના પ્રાણીઓનો શિકાર કરે છે.",
+     "hi": "यह अच्छी तरह पेड़ों पर चढ़ सकती है और ज़्यादातर रात में छोटे जानवरों का शिकार करती है।"
+    }
+   ]
+  },
+  {
+   "id": "pangolin",
+   "asset": "assets/puzzles/pangolin.jpg",
+   "en": "Indian Pangolin",
+   "gu": "પેંગોલિન",
+   "hi": "पैंगोलिन",
+   "animals": [],
+   "facts": [
+    {
+     "en": "A pangolin is covered in tough scales and curls into a ball when it is scared.",
+     "gu": "પેંગોલિનનું શરીર કઠણ ભીંગડાંથી ઢંકાયેલું હોય છે અને ડરે ત્યારે તે ગોળ વળી જાય છે.",
+     "hi": "पैंगोलिन का शरीर कड़े शल्कों से ढका होता है और डर लगने पर वह गोल गेंद बन जाता है।"
+    },
+    {
+     "en": "It eats ants and termites, licking them up with a long sticky tongue.",
+     "gu": "તે કીડી અને ઊધઈ ખાય છે, લાંબી ચીકણી જીભથી ચાટીને.",
+     "hi": "यह चींटियाँ और दीमक खाता है, लंबी चिपचिपी जीभ से चाटकर।"
+    }
+   ]
+  },
+  {
+   "id": "mongoose",
+   "asset": "assets/puzzles/mongoose.jpg",
+   "en": "Mongoose",
+   "gu": "નોળિયો",
+   "hi": "नेवला",
+   "animals": [],
+   "facts": [
+    {
+     "en": "Mongooses are quick and clever, and often stand on their back legs to look around.",
+     "gu": "નોળિયા ઝડપી અને હોશિયાર હોય છે અને આસપાસ જોવા માટે ઘણીવાર પાછલા પગે ઊભા રહે છે.",
+     "hi": "नेवले फुर्तीले और चतुर होते हैं और आसपास देखने के लिए अक्सर पिछले पैरों पर खड़े हो जाते हैं।"
+    },
+    {
+     "en": "They are famous for being brave enough to hunt snakes.",
+     "gu": "તેઓ સાપનો શિકાર કરવા જેટલા બહાદુર હોવા માટે જાણીતા છે.",
+     "hi": "वे साँपों का शिकार करने जितने बहादुर होने के लिए मशहूर हैं।"
+    }
+   ]
+  },
+  {
+   "id": "serpenteagle",
+   "asset": "assets/puzzles/serpenteagle.jpg",
+   "en": "Crested Serpent Eagle",
+   "gu": "કલગીવાળું સર્પ-ગરુડ",
+   "hi": "चोटीदार सर्प-गरुड़",
+   "animals": [],
+   "facts": [
+    {
+     "en": "The crested serpent eagle perches in trees and watches for snakes and lizards to hunt.",
+     "gu": "કલગીવાળું સર્પ-ગરુડ ઝાડ પર બેસીને સાપ અને ગરોળી પર નજર રાખે છે.",
+     "hi": "चोटीदार सर्प-गरुड़ पेड़ पर बैठकर साँप और छिपकलियों पर नज़र रखता है।"
+    },
+    {
+     "en": "It has a loud, ringing call that carries far across the forest.",
+     "gu": "તેનો અવાજ મોટો અને ગુંજતો હોય છે, જે જંગલમાં દૂર સુધી સંભળાય છે.",
+     "hi": "इसकी आवाज़ तेज़ और गूँजती हुई होती है जो जंगल में दूर तक सुनाई देती है।"
+    }
+   ]
+  },
+  {
+   "id": "stork",
+   "asset": "assets/puzzles/stork.jpg",
+   "en": "Painted Storks",
+   "gu": "રંગીન ઢોંક",
+   "hi": "चित्रबलाक",
+   "animals": [],
+   "facts": [
+    {
+     "en": "Painted storks wade in shallow water and catch fish with their long bills.",
+     "gu": "રંગીન ઢોંક છીછરા પાણીમાં ચાલીને પોતાની લાંબી ચાંચથી માછલી પકડે છે.",
+     "hi": "चित्रबलाक उथले पानी में चलकर अपनी लंबी चोंच से मछलियाँ पकड़ते हैं।"
+    },
+    {
+     "en": "Pink feathers and a long yellow-orange bill make them easy to recognise.",
+     "gu": "ગુલાબી પીંછાં અને લાંબી પીળી-નારંગી ચાંચથી તેમને સહેલાઈથી ઓળખી શકાય છે.",
+     "hi": "गुलाबी पंख और लंबी पीली-नारंगी चोंच से इन्हें आसानी से पहचाना जा सकता है।"
+    }
+   ]
+  },
+  {
+   "id": "herd",
+   "asset": "assets/puzzles/herd.jpg",
+   "en": "Chital Herd & Langur",
+   "gu": "ચિતલનું ટોળું અને લંગૂર",
+   "hi": "चीतल का झुंड और लंगूर",
+   "animals": [
+    "chital",
+    "langur"
+   ]
+  }
+ ]
+}
