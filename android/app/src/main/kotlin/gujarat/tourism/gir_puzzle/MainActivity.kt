@@ -9,6 +9,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.UserManager
 import android.provider.Settings
 import android.view.WindowManager
@@ -22,6 +24,24 @@ class MainActivity : FlutterActivity() {
 
     /** A test-only fault to inject (see docs/reliability.md); the shipped app never reads it. */
     private var fault: String? = null
+
+    private val handler = Handler(Looper.getMainLooper())
+
+    /** Pins the screen on a device where this app is not the device owner. */
+    private val pin = object : Runnable {
+        override fun run() {
+            if (leaving || isOwner()) return
+            if (!isPinnedOrLocked()) {
+                try {
+                    startLockTask()
+                } catch (e: Exception) {
+                    Health.log(this@MainActivity, "screen pinning refused: ${e.javaClass.simpleName}")
+                }
+            }
+            // Looked at again shortly: unpinning does not always change focus.
+            handler.postDelayed(this, 3_000)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +68,19 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /**
+     * Pins again whenever the app is in front and not pinned: when it opens,
+     * and after "No thanks" or the unpin gesture. The short wait lets Android's
+     * own message close first.
+     */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        handler.removeCallbacks(pin)
+        if (hasFocus) handler.postDelayed(pin, 1_000)
+    }
+
     override fun onPause() {
+        handler.removeCallbacks(pin)
         // Behind another screen the app may rest; silence is not a freeze.
         WatchdogService.disarm(this)
         super.onPause()
@@ -158,12 +190,22 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun unlock() {
-        if (!isOwner()) return
-        val activities = getSystemService(ActivityManager::class.java)
-        if (activities.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE) {
-            stopLockTask()
+    private fun isPinnedOrLocked(): Boolean =
+        getSystemService(ActivityManager::class.java).lockTaskModeState !=
+            ActivityManager.LOCK_TASK_MODE_NONE
+
+    private fun unpin() {
+        try {
+            if (isPinnedOrLocked()) stopLockTask()
+        } catch (e: Exception) {
+            Health.log(this, "unpin failed: ${e.javaClass.simpleName}")
         }
+    }
+
+    private fun unlock() {
+        handler.removeCallbacks(pin)
+        unpin()
+        if (!isOwner()) return
         policy.clearPackagePersistentPreferredActivities(admin, packageName)
         policy.setKeyguardDisabled(admin, false)
         policy.clearUserRestriction(admin, UserManager.DISALLOW_SAFE_BOOT)
@@ -178,6 +220,8 @@ class MainActivity : FlutterActivity() {
     private fun quit() {
         leaving = true
         WatchdogService.disarm(this)
+        // A pinned app cannot close itself.
+        if (!isOwner()) unlock()
         when {
             isOwner() -> {
                 unlock()
@@ -193,6 +237,7 @@ class MainActivity : FlutterActivity() {
     private fun releaseKiosk() {
         leaving = true
         WatchdogService.disarm(this)
+        if (!isOwner()) unlock()
         if (isOwner()) {
             unlock()
             policy.clearDeviceOwnerApp(packageName)

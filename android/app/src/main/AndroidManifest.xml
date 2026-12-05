@@ -14,7 +14,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="userPortrait"
-            android:taskAffinity=""
+            android:taskAffinity="in.gujarat.tourism.gir_puzzle.kiosk"
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
@@ -38,6 +38,8 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
+        <!-- The three screens share one task (taskAffinity): a pinned screen
+             lets recovery open inside the pinned task, but not in a new one. -->
         <!-- Self-healing: both live in a second process, so they keep working
              if the app freezes or crashes. See docs/reliability.md. -->
         <service
@@ -46,6 +48,7 @@
             android:exported="false"/>
         <activity
             android:name=".ReviveActivity"
+            android:taskAffinity="in.gujarat.tourism.gir_puzzle.kiosk"
             android:process=":watchdog"
             android:exported="false"
             android:excludeFromRecents="true"
@@ -53,6 +56,7 @@
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
         <activity
             android:name=".SafeModeActivity"
+            android:taskAffinity="in.gujarat.tourism.gir_puzzle.kiosk"
             android:process=":watchdog"
             android:exported="false"
             android:screenOrientation="userPortrait"
