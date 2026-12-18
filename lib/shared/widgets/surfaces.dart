@@ -127,7 +127,7 @@ class ForestBackdrop extends StatelessWidget {
             // Alpha applied while drawing the image. An Opacity widget here made
             // the GPU draw the whole screen into a spare buffer every frame.
             Image.asset(
-              'assets/puzzles/lion.webp',
+              'assets/puzzles/birds/peafowl.webp',
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
               gaplessPlayback: true,

@@ -9,6 +9,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../shared/widgets/ambient.dart';
 import '../../shared/widgets/brand_logo.dart';
 import '../../shared/widgets/gir_button.dart';
+import '../../shared/widgets/side_scroll.dart';
 import '../../shared/widgets/surfaces.dart';
 import '../settings/settings_sheet.dart';
 import 'jigsaw_hero.dart';
@@ -26,6 +27,108 @@ class WelcomeScreen extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final muted = ref.watch(mutedProvider);
     const shadow = [Shadow(color: Color(0xAA000000), blurRadius: 6)];
+    final size = MediaQuery.sizeOf(context);
+    final wide = size.width > size.height * 1.05;
+    final textChildren = <Widget>[
+      // Location rule.
+      Row(
+        children: [
+          Icon(
+            Icons.place_outlined,
+            color: GirColors.gold,
+            size: context.s(18),
+          ),
+          SizedBox(width: context.s(6)),
+          Text(
+            l.locationLine.toUpperCase(),
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: context.s(13),
+              letterSpacing: 1.2,
+              fontWeight: FontWeight.w700,
+              color: GirColors.gold,
+              shadows: shadow,
+            ),
+          ),
+          SizedBox(width: context.s(12)),
+          Expanded(
+            child: Container(
+              height: 1,
+              color: GirColors.sandstone.withValues(alpha: .35),
+            ),
+          ),
+        ],
+      ),
+      SizedBox(height: context.s(6)),
+      // Title with a gold full stop.
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Text(
+              l.appTitle,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: context.s(56),
+                height: 1.1,
+                fontWeight: FontWeight.w700,
+                color: GirColors.ivory,
+                shadows: shadow,
+              ),
+            ),
+            Text(
+              '.',
+              style: TextStyle(
+                fontSize: context.s(56),
+                height: 1.1,
+                fontWeight: FontWeight.w700,
+                color: GirColors.gold,
+                shadows: shadow,
+              ),
+            ),
+          ],
+        ),
+      ),
+      Text(
+        l.tagline,
+        style: TextStyle(
+          fontSize: context.s(18),
+          height: 1.25,
+          color: GirColors.ivory.withValues(alpha: .88),
+          fontWeight: FontWeight.w600,
+          shadows: shadow,
+        ),
+      ),
+      SizedBox(height: context.s(18)),
+      _Pulse(
+        child: GirButton(
+          label: l.startExploring,
+          icon: Icons.arrow_forward_rounded,
+          onPressed: () {
+            ref.read(audioProvider).play(Sfx.click);
+            ref.read(audioProvider).startAmbient();
+            onStart();
+          },
+          expand: true,
+        ),
+      ),
+      SizedBox(height: context.s(8)),
+      Row(
+        children: [
+          GirButton(
+            label: languageName(locale.languageCode),
+            icon: Icons.translate_rounded,
+            style: GirButtonStyle.glass,
+            compact: true,
+            onPressed: () => showLanguagePicker(context),
+          ),
+        ],
+      ),
+    ];
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -55,111 +158,52 @@ class WelcomeScreen extends ConsumerWidget {
               context.s(20),
               context.s(14),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Room for the corner controls, which are drawn on top (below).
-                SizedBox(height: context.s(64)),
-                // The painting that breaks apart and rebuilds itself.
-                const Expanded(child: JigsawHero()),
-                // Location rule.
-                Row(
-                  children: [
-                    Icon(
-                      Icons.place_outlined,
-                      color: GirColors.gold,
-                      size: context.s(18),
-                    ),
-                    SizedBox(width: context.s(6)),
-                    Text(
-                      l.locationLine.toUpperCase(),
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontSize: context.s(13),
-                        letterSpacing: 1.2,
-                        fontWeight: FontWeight.w700,
-                        color: GirColors.gold,
-                        shadows: shadow,
-                      ),
-                    ),
-                    SizedBox(width: context.s(12)),
-                    Expanded(
-                      child: Container(
-                        height: 1,
-                        color: GirColors.sandstone.withValues(alpha: .35),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: context.s(6)),
-                // Title with a gold full stop.
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        l.appTitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: context.s(56),
-                          height: 1.1,
-                          fontWeight: FontWeight.w700,
-                          color: GirColors.ivory,
-                          shadows: shadow,
+            child: wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Landscape: the painting on the left, the words and
+                      // the Start button on the right.
+                      Expanded(
+                        child: Column(
+                          children: [
+                            // Room for the corner controls (drawn on top).
+                            SizedBox(height: context.s(64)),
+                            const Expanded(child: JigsawHero()),
+                          ],
                         ),
                       ),
-                    ),
-                    Text(
-                      '.',
-                      style: TextStyle(
-                        fontSize: context.s(56),
-                        height: 1.1,
-                        fontWeight: FontWeight.w700,
-                        color: GirColors.gold,
-                        shadows: shadow,
+                      SizedBox(width: context.s(24)),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(height: context.s(64)),
+                            Flexible(
+                              child: SideScroll(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: textChildren,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                Text(
-                  l.tagline,
-                  style: TextStyle(
-                    fontSize: context.s(18),
-                    height: 1.25,
-                    color: GirColors.ivory.withValues(alpha: .88),
-                    fontWeight: FontWeight.w600,
-                    shadows: shadow,
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Room for the corner controls, which are drawn on top.
+                      SizedBox(height: context.s(64)),
+                      // The painting that breaks apart and rebuilds itself.
+                      const Expanded(child: JigsawHero()),
+                      ...textChildren,
+                    ],
                   ),
-                ),
-                SizedBox(height: context.s(18)),
-                _Pulse(
-                  child: GirButton(
-                    label: l.startExploring,
-                    icon: Icons.arrow_forward_rounded,
-                    onPressed: () {
-                      ref.read(audioProvider).play(Sfx.click);
-                      ref.read(audioProvider).startAmbient();
-                      onStart();
-                    },
-                    expand: true,
-                  ),
-                ),
-                SizedBox(height: context.s(8)),
-                Row(
-                  children: [
-                    GirButton(
-                      label: languageName(locale.languageCode),
-                      icon: Icons.translate_rounded,
-                      style: GirButtonStyle.glass,
-                      compact: true,
-                      onPressed: () => showLanguagePicker(context),
-                    ),
-                  ],
-                ),
-              ],
-            ),
           ),
         ),
         // Sound, settings and the Gujarat Tourism logo sit above everything

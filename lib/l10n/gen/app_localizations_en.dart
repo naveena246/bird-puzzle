@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Gir Puzzle';
+  String get appTitle => 'Gir Bird Quest';
 
   @override
   String get tourismBrand => 'Gujarat Tourism · Sasan Gir';
@@ -25,7 +25,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locationLine => 'Sasan Gir, India';
 
   @override
-  String get tagline => 'Discover the wild. Solve the adventure.';
+  String get tagline => 'Discover the wings of the wild';
 
   @override
   String get startExploring => 'Start Exploring';
@@ -259,44 +259,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get game8Title => 'Match the Shadow';
 
   @override
-  String get game8How => 'Drag each animal onto its shadow.';
+  String get game8How => 'Drag each bird onto its shadow.';
 
   @override
   String get game9Title => 'Track the Footprints';
 
   @override
-  String get game9How => 'Drag each footprint to the animal that made it.';
+  String get game9How => 'Match each pair of feet to its bird.';
 
   @override
   String get game10Title => 'Find My Home';
 
   @override
-  String get game10How => 'Drag each animal to a place where it lives.';
+  String get game10How => 'Drag each bird to its home.';
 
   @override
-  String get game11Title => 'Build the Animal';
+  String get game11Title => 'Build the Bird';
 
   @override
-  String get game11How =>
-      'Drag the pieces onto the outline to build the animal.';
+  String get game11How => 'Drag the pieces onto the outline to build the bird.';
 
   @override
   String get game12Title => 'Feeding Time';
 
   @override
-  String get game12How => 'Drag each food to an animal that eats it.';
+  String get game12How => 'Drag each food to the bird that eats it.';
 
   @override
   String get game13Title => 'Know My Name';
 
   @override
-  String get game13How => 'Drag each name onto the right animal.';
+  String get game13How => 'Drag each name onto the right bird.';
 
   @override
   String get game14Title => 'Build the Gir Forest';
 
   @override
-  String get game14How => 'Drag each animal to where it lives in the forest.';
+  String get game14How => 'Drag each bird to where it lives in the forest.';
 
   @override
   String get comingSoon => 'Coming soon';

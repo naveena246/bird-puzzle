@@ -22,7 +22,7 @@ void main() {
         'ST2',
         'SQ',
         'PAR',
-      }, reason: f.animalId);
+      }, reason: f.birdId);
       final a = {for (final e in f.pieces.entries) e.key: area(e.value)};
       // Areas in the standard ratio 4 : 4 : 2 : 1 : 1 : 2 : 2 (large=4 units).
       final unit = a['ST1']!;
@@ -54,7 +54,7 @@ void main() {
       expect(
         overlapping / covered,
         lessThan(0.002),
-        reason: '${f.animalId} overlap',
+        reason: '${f.birdId} overlap',
       );
       for (final pts in f.pieces.values) {
         final b = boundsOfPoints(pts);
@@ -80,7 +80,7 @@ void main() {
                         .any((d) => d < .002);
               }),
             );
-        expect(touches, isTrue, reason: '${f.animalId} ${e.key}');
+        expect(touches, isTrue, reason: '${f.birdId} ${e.key}');
       }
     }
   });

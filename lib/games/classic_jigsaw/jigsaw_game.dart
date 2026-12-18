@@ -16,6 +16,7 @@ import '../../engines/image_puzzle/piece_renderer.dart';
 import '../../engines/image_puzzle/puzzle_image.dart';
 import '../../shared/controllers/game_session.dart';
 import '../../shared/widgets/drag_host.dart';
+import '../../shared/widgets/board_tray.dart';
 import '../../shared/widgets/tray.dart';
 import '../game_def.dart';
 
@@ -204,13 +205,14 @@ class _JigsawGameState extends ConsumerState<JigsawGame>
     return DragHost(
       child: LayoutBuilder(
         builder: (context, c) {
-          final pad = context.s(8);
-          final trayH = (c.maxHeight * .27).clamp(
-            context.s(120),
-            context.s(420),
+          final split = TraySplit.of(
+            context,
+            c,
+            frac: .27,
+            minH: 120,
+            maxH: 420,
           );
-          final availW = c.maxWidth - pad * 2;
-          final availH = c.maxHeight - trayH - pad * 3;
+          final availW = split.availW, availH = split.availH;
           final boardAspect = cols / rows;
           var bw = availW, bh = bw / boardAspect;
           if (bh > availH) {
@@ -224,58 +226,45 @@ class _JigsawGameState extends ConsumerState<JigsawGame>
               (_) => _ensureVisuals(ppu, dpr),
             );
           }
-          return Padding(
-            padding: EdgeInsets.all(pad),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: SizedBox(
-                      key: boardKey,
-                      width: bw,
-                      height: bh,
-                      child: CustomPaint(
-                        painter: _BoardPainter(
-                          geometry: geometry,
-                          ppu: ppu,
-                          source: source,
-                          crop: crop,
-                          visuals: visuals,
-                          shown: shown,
-                          showGhost: ghost,
-                          peeking: peeking,
-                          reveal: reveal,
+          return BoardTray(
+            split: split,
+            board: SizedBox(
+              key: boardKey,
+              width: bw,
+              height: bh,
+              child: CustomPaint(
+                painter: _BoardPainter(
+                  geometry: geometry,
+                  ppu: ppu,
+                  source: source,
+                  crop: crop,
+                  visuals: visuals,
+                  shown: shown,
+                  showGhost: ghost,
+                  peeking: peeking,
+                  reveal: reveal,
+                ),
+              ),
+            ),
+            tray: TrayPanel(
+              child: visuals.length < engine.total
+                  ? const Center(
+                      child: SizedBox.square(
+                        dimension: 28,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 3,
+                          color: GirColors.deepForest,
                         ),
                       ),
+                    )
+                  : PagedTray(
+                      items: engine.loose,
+                      controller: tray,
+                      vertical: split.side,
+                      rows: engine.total > 24 ? 2 : split.rows(context),
+                      slotBuilder: (ctx, id, slot) =>
+                          _slot(ctx, id as int, slot, ppu),
                     ),
-                  ),
-                ),
-                SizedBox(height: pad),
-                SizedBox(
-                  height: trayH,
-                  child: TrayPanel(
-                    child: visuals.length < engine.total
-                        ? const Center(
-                            child: SizedBox.square(
-                              dimension: 28,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 3,
-                                color: GirColors.deepForest,
-                              ),
-                            ),
-                          )
-                        : PagedTray(
-                            items: engine.loose,
-                            controller: tray,
-                            rows: engine.total > 24
-                                ? 2
-                                : (trayH > context.s(200) ? 2 : 1),
-                            slotBuilder: (ctx, id, slot) =>
-                                _slot(ctx, id as int, slot, ppu),
-                          ),
-                  ),
-                ),
-              ],
             ),
           );
         },

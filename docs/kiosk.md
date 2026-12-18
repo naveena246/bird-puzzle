@@ -1,14 +1,16 @@
 # Kiosk behaviour and OS lockdown
 
-The target display is **1080 x 1920 px, portrait (9:16)**. Test new screens at that shape
-(`adb shell wm size 1080x1920` on an emulator; `adb shell wm size reset` to undo).
+The app runs on two kiosk shapes: **1080 x 1920 px portrait (9:16)** and **1920 x 1080 px landscape (16:9)**.
+Test new screens at both (`adb shell wm size 1080x1920` / `adb shell wm size 1920x1080` on an emulator;
+`adb shell wm size reset` to undo). Layouts scale from the shorter side and switch to a wide layout when
+width > height (see `TraySplit` / `BoardTray` in `lib/shared/widgets/board_tray.dart`).
 
 ## In the app (implemented)
 
 | Behaviour | Implementation |
 |---|---|
 | Fullscreen | `KioskPlatform.enter()` (immersive sticky on Android); `window_manager` on Windows |
-| Portrait only | Locked in the manifest (`userPortrait`) and in `KioskPlatform.enter()` |
+| Orientation | Manifest uses `fullUser`, so the app follows the device rotation. Fix each kiosk's orientation in Android (e.g. `adb shell settings put system accelerometer_rotation 0` and `adb shell settings put system user_rotation 0` for portrait, `1` for landscape) |
 | Screen stays on | `FLAG_KEEP_SCREEN_ON` in `MainActivity.kt`, so the display never sleeps between visitors |
 | Back button | Never closes the app. On the start screen it does nothing; on the game chooser it goes to the start screen; in a game it asks "Leave this game?" |
 | Finish message | Short "Well done" popup: **Done** goes back to the game chooser (same view, filter and position), **Play again** replays the same game. Returns to the chooser by itself after `KioskDefaults.completionExit` (10 s). The emptied piece tray stays full size and says "All done!" |

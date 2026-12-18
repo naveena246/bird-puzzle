@@ -13,7 +13,7 @@ import '../../engines/image_puzzle/puzzle_image.dart';
 class JigsawHero extends ConsumerStatefulWidget {
   const JigsawHero({
     super.key,
-    this.asset = 'assets/puzzles/lion.webp',
+    this.asset = 'assets/puzzles/home_hero.webp',
     this.rows = 4,
     this.cols = 3,
     this.cycle = const Duration(seconds: 13),
@@ -50,24 +50,28 @@ class _JigsawHeroState extends ConsumerState<JigsawHero>
     final img = ref.watch(puzzleImageProvider(widget.asset));
     return LayoutBuilder(
       builder: (context, c) {
-        // Board keeps a 0.9 aspect and leaves a margin for pieces to fly into.
-        final w = math.min(c.maxWidth * .9, c.maxHeight * .9 * .9);
-        final size = Size(w, w / .9);
-        return Center(
-          child: SizedBox(
-            width: size.width,
-            height: size.height,
-            child: img.when(
-              data: (image) => RepaintBoundary(
-                child: CustomPaint(
-                  painter: _JigsawPainter(_c, image, _rigFor(size)),
-                  size: size,
+        return img.when(
+          data: (image) {
+            // The board takes the painting's own shape, so none of it is cut
+            // off, and leaves a margin for pieces to fly into.
+            final aspect = image.width / image.height;
+            final w = math.min(c.maxWidth * .9, c.maxHeight * .9 * aspect);
+            final size = Size(w, w / aspect);
+            return Center(
+              child: SizedBox(
+                width: size.width,
+                height: size.height,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _JigsawPainter(_c, image, _rigFor(size)),
+                    size: size,
+                  ),
                 ),
               ),
-              loading: () => const SizedBox.shrink(),
-              error: (_, _) => const SizedBox.shrink(),
-            ),
-          ),
+            );
+          },
+          loading: () => const SizedBox.shrink(),
+          error: (_, _) => const SizedBox.shrink(),
         );
       },
     );

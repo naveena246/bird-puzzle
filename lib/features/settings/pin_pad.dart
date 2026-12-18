@@ -72,84 +72,114 @@ class _PinPadState extends State<PinPad> {
     );
 
     const wrongColor = Color(0xFFFF8A80);
+    final size = MediaQuery.sizeOf(context);
+    // Landscape: info on the left, keypad on the right, so all four key rows
+    // stay on a wide, low screen.
+    final wide = size.width > size.height * 1.05;
+    final head = Row(
+      children: [
+        Icon(Icons.lock_rounded, color: GirColors.gold, size: context.s(26)),
+        SizedBox(width: context.s(10)),
+        Expanded(
+          child: Text(
+            l.pinTitle,
+            style: TextStyle(
+              fontSize: context.s(24),
+              fontWeight: FontWeight.w700,
+              color: GirColors.ivory,
+            ),
+          ),
+        ),
+        RoundIconButton(
+          icon: Icons.close,
+          size: 44,
+          tooltip: l.close,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+      ],
+    );
+    final hint = Text(
+      _wrong ? l.pinWrong : l.pinHint,
+      style: TextStyle(
+        fontSize: context.s(14),
+        height: 1.3,
+        color: _wrong ? wrongColor : GirColors.ivory.withValues(alpha: .8),
+      ),
+    );
+    final dots = Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < widget.code.length; i++)
+          Container(
+            width: context.s(16),
+            height: context.s(16),
+            margin: EdgeInsets.symmetric(horizontal: context.s(7)),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: i < _entered.length ? GirColors.gold : Colors.transparent,
+              border: Border.all(
+                color: _wrong
+                    ? wrongColor
+                    : GirColors.gold.withValues(alpha: .8),
+                width: context.s(1.6),
+              ),
+            ),
+          ),
+      ],
+    );
+    final pad = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(children: [key('1'), key('2'), key('3')]),
+        Row(children: [key('4'), key('5'), key('6')]),
+        Row(children: [key('7'), key('8'), key('9')]),
+        Row(
+          children: [
+            const Spacer(),
+            key('0'),
+            key('', icon: Icons.backspace_outlined, onTap: _back),
+          ],
+        ),
+      ],
+    );
+    if (wide) {
+      return FrostedPanel(
+        maxWidth: 640,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  head,
+                  SizedBox(height: context.s(10)),
+                  hint,
+                  SizedBox(height: context.s(18)),
+                  dots,
+                ],
+              ),
+            ),
+            SizedBox(width: context.s(22)),
+            Expanded(child: pad),
+          ],
+        ),
+      );
+    }
     return FrostedPanel(
       maxWidth: 340,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Icon(
-                Icons.lock_rounded,
-                color: GirColors.gold,
-                size: context.s(26),
-              ),
-              SizedBox(width: context.s(10)),
-              Expanded(
-                child: Text(
-                  l.pinTitle,
-                  style: TextStyle(
-                    fontSize: context.s(24),
-                    fontWeight: FontWeight.w700,
-                    color: GirColors.ivory,
-                  ),
-                ),
-              ),
-              RoundIconButton(
-                icon: Icons.close,
-                size: 44,
-                tooltip: l.close,
-                onPressed: () => Navigator.of(context).pop(false),
-              ),
-            ],
-          ),
+          head,
           SizedBox(height: context.s(6)),
-          Text(
-            _wrong ? l.pinWrong : l.pinHint,
-            style: TextStyle(
-              fontSize: context.s(14),
-              height: 1.3,
-              color: _wrong
-                  ? wrongColor
-                  : GirColors.ivory.withValues(alpha: .8),
-            ),
-          ),
+          hint,
           SizedBox(height: context.s(14)),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 0; i < widget.code.length; i++)
-                Container(
-                  width: context.s(16),
-                  height: context.s(16),
-                  margin: EdgeInsets.symmetric(horizontal: context.s(7)),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: i < _entered.length
-                        ? GirColors.gold
-                        : Colors.transparent,
-                    border: Border.all(
-                      color: _wrong
-                          ? wrongColor
-                          : GirColors.gold.withValues(alpha: .8),
-                      width: context.s(1.6),
-                    ),
-                  ),
-                ),
-            ],
-          ),
+          dots,
           SizedBox(height: context.s(12)),
-          Row(children: [key('1'), key('2'), key('3')]),
-          Row(children: [key('4'), key('5'), key('6')]),
-          Row(children: [key('7'), key('8'), key('9')]),
-          Row(
-            children: [
-              const Spacer(),
-              key('0'),
-              key('', icon: Icons.backspace_outlined, onTap: _back),
-            ],
-          ),
+          pad,
         ],
       ),
     );

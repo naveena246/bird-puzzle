@@ -38,7 +38,7 @@ the repository.
 - 3,000 random taps and drags (Android `monkey`): no crashes or errors. A debug build took
   6,500 more with the same result.
 - The background music keeps playing while sound effects play.
-- Back button, screen-awake flag, portrait lock, app name and launcher icon checked.
+- Back button, screen-awake flag, orientation (`fullUser`, follows the device rotation), app name and launcher icon checked.
 
 ## Not verified
 

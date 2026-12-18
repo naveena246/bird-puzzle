@@ -130,151 +130,202 @@ class _SettingsSheet extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final muted = ref.watch(mutedProvider);
     final lite = ref.watch(liteModeProvider);
+    final size = MediaQuery.sizeOf(context);
+    // Landscape: two columns, so the popup stays within a wide, low screen.
+    final wide = size.width > size.height * 1.05;
+    final title = Row(
+      children: [
+        Expanded(
+          child: Text(
+            l.settings,
+            style: TextStyle(
+              fontSize: context.s(26),
+              fontWeight: FontWeight.w700,
+              color: GirColors.ivory,
+            ),
+          ),
+        ),
+        RoundIconButton(
+          icon: Icons.close,
+          onPressed: () => Navigator.of(context).pop(),
+          tooltip: l.close,
+        ),
+      ],
+    );
+    final language = <Widget>[
+      _label(context, l.language),
+      Row(
+        children: [
+          for (final (i, (code, name)) in appLanguages.indexed) ...[
+            if (i > 0) SizedBox(width: context.s(8)),
+            Expanded(
+              child: _choice(
+                context,
+                name,
+                locale.languageCode == code,
+                () => ref.read(localeProvider.notifier).set(Locale(code)),
+              ),
+            ),
+          ],
+        ],
+      ),
+    ];
+    final sound = <Widget>[
+      _label(context, l.sound),
+      Row(
+        children: [
+          Expanded(
+            child: _choice(context, l.soundOn, !muted, () {
+              ref.read(mutedProvider.notifier).set(false);
+              ref.read(audioProvider).play(Sfx.click);
+            }, icon: Icons.volume_up),
+          ),
+          SizedBox(width: context.s(10)),
+          Expanded(
+            child: _choice(
+              context,
+              l.soundOff,
+              muted,
+              () => ref.read(mutedProvider.notifier).set(true),
+              icon: Icons.volume_off,
+            ),
+          ),
+        ],
+      ),
+    ];
+    final effects = <Widget>[
+      _label(context, l.effects, icon: Icons.lock_rounded),
+      Row(
+        children: [
+          Expanded(
+            child: _choice(context, l.effectsFull, !lite, () async {
+              // Locked: the code is asked for on every change.
+              if (await askSettingsPin(context)) {
+                ref.read(liteModeProvider.notifier).setManual(false);
+              }
+            }, icon: Icons.auto_awesome_rounded),
+          ),
+          SizedBox(width: context.s(10)),
+          Expanded(
+            child: _choice(context, l.effectsLight, lite, () async {
+              if (await askSettingsPin(context)) {
+                ref.read(liteModeProvider.notifier).setManual(true);
+              }
+            }, icon: Icons.bolt_rounded),
+          ),
+        ],
+      ),
+    ];
+    final card = Container(
+      padding: EdgeInsets.all(context.s(14)),
+      decoration: BoxDecoration(
+        color: const Color(0x1FFFFFFF),
+        borderRadius: BorderRadius.circular(context.s(18)),
+        border: Border.all(
+          color: const Color(0x33FFF8E9),
+          width: context.s(1.2),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.eco, color: GirColors.leafBright, size: context.s(30)),
+          SizedBox(width: context.s(10)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.conservationTitle,
+                  style: TextStyle(
+                    fontSize: context.s(17),
+                    fontWeight: FontWeight.w700,
+                    color: GirColors.ivory,
+                  ),
+                ),
+                SizedBox(height: context.s(2)),
+                Text(
+                  l.conservationBody,
+                  style: TextStyle(
+                    fontSize: context.s(14),
+                    height: 1.3,
+                    color: GirColors.ivory.withValues(alpha: .86),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+    final staff = <Widget>[
+      // Leaving the app is for staff: it asks for the code.
+      GirButton(
+        label: l.exitApp,
+        icon: Icons.lock_rounded,
+        style: GirButtonStyle.glass,
+        compact: true,
+        expand: true,
+        onPressed: () async {
+          if (await askSettingsPin(context)) KioskPlatform.quit();
+        },
+      ),
+      const _RemoveLockButton(),
+    ];
+    gap(double v) => SizedBox(height: context.s(v));
+    if (wide) {
+      return FrostedPanel(
+        maxWidth: 760,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            title,
+            gap(8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ...language,
+                      gap(10),
+                      ...sound,
+                      gap(10),
+                      ...staff,
+                    ],
+                  ),
+                ),
+                SizedBox(width: context.s(18)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [...effects, gap(12), card],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
     return FrostedPanel(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l.settings,
-                  style: TextStyle(
-                    fontSize: context.s(26),
-                    fontWeight: FontWeight.w700,
-                    color: GirColors.ivory,
-                  ),
-                ),
-              ),
-              RoundIconButton(
-                icon: Icons.close,
-                onPressed: () => Navigator.of(context).pop(),
-                tooltip: l.close,
-              ),
-            ],
-          ),
-          SizedBox(height: context.s(12)),
-          _label(context, l.language),
-          Row(
-            children: [
-              for (final (i, (code, name)) in appLanguages.indexed) ...[
-                if (i > 0) SizedBox(width: context.s(8)),
-                Expanded(
-                  child: _choice(
-                    context,
-                    name,
-                    locale.languageCode == code,
-                    () => ref.read(localeProvider.notifier).set(Locale(code)),
-                  ),
-                ),
-              ],
-            ],
-          ),
-          SizedBox(height: context.s(14)),
-          _label(context, l.sound),
-          Row(
-            children: [
-              Expanded(
-                child: _choice(context, l.soundOn, !muted, () {
-                  ref.read(mutedProvider.notifier).set(false);
-                  ref.read(audioProvider).play(Sfx.click);
-                }, icon: Icons.volume_up),
-              ),
-              SizedBox(width: context.s(10)),
-              Expanded(
-                child: _choice(
-                  context,
-                  l.soundOff,
-                  muted,
-                  () => ref.read(mutedProvider.notifier).set(true),
-                  icon: Icons.volume_off,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: context.s(14)),
-          _label(context, l.effects, icon: Icons.lock_rounded),
-          Row(
-            children: [
-              Expanded(
-                child: _choice(context, l.effectsFull, !lite, () async {
-                  // Locked: the code is asked for on every change.
-                  if (await askSettingsPin(context)) {
-                    ref.read(liteModeProvider.notifier).setManual(false);
-                  }
-                }, icon: Icons.auto_awesome_rounded),
-              ),
-              SizedBox(width: context.s(10)),
-              Expanded(
-                child: _choice(context, l.effectsLight, lite, () async {
-                  if (await askSettingsPin(context)) {
-                    ref.read(liteModeProvider.notifier).setManual(true);
-                  }
-                }, icon: Icons.bolt_rounded),
-              ),
-            ],
-          ),
-          SizedBox(height: context.s(16)),
-          Container(
-            padding: EdgeInsets.all(context.s(14)),
-            decoration: BoxDecoration(
-              color: const Color(0x1FFFFFFF),
-              borderRadius: BorderRadius.circular(context.s(18)),
-              border: Border.all(
-                color: const Color(0x33FFF8E9),
-                width: context.s(1.2),
-              ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.eco,
-                  color: GirColors.leafBright,
-                  size: context.s(30),
-                ),
-                SizedBox(width: context.s(10)),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.conservationTitle,
-                        style: TextStyle(
-                          fontSize: context.s(17),
-                          fontWeight: FontWeight.w700,
-                          color: GirColors.ivory,
-                        ),
-                      ),
-                      SizedBox(height: context.s(2)),
-                      Text(
-                        l.conservationBody,
-                        style: TextStyle(
-                          fontSize: context.s(14),
-                          height: 1.3,
-                          color: GirColors.ivory.withValues(alpha: .86),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: context.s(14)),
-          // Leaving the app is for staff: it asks for the code.
-          GirButton(
-            label: l.exitApp,
-            icon: Icons.lock_rounded,
-            style: GirButtonStyle.glass,
-            compact: true,
-            expand: true,
-            onPressed: () async {
-              if (await askSettingsPin(context)) KioskPlatform.quit();
-            },
-          ),
-          const _RemoveLockButton(),
+          title,
+          gap(12),
+          ...language,
+          gap(14),
+          ...sound,
+          gap(14),
+          ...effects,
+          gap(16),
+          card,
+          gap(14),
+          ...staff,
         ],
       ),
     );

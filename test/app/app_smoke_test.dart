@@ -33,8 +33,8 @@ void main() {
       tester(t);
       await t.pumpWidget(await app());
       await t.pump(const Duration(milliseconds: 600));
-      expect(find.text('ગીરની પઝલ'), findsOneWidget);
-      expect(find.text('Gir Puzzle'), findsNothing);
+      expect(find.text('ગીર પક્ષી ખોજ'), findsOneWidget);
+      expect(find.text('Gir Bird Quest'), findsNothing);
     },
   );
 
@@ -42,7 +42,7 @@ void main() {
     tester(t);
     await t.pumpWidget(await app(locale: 'en'));
     await t.pump(const Duration(milliseconds: 600));
-    expect(find.text('Gir Puzzle'), findsOneWidget);
+    expect(find.text('Gir Bird Quest'), findsOneWidget);
   });
 
   testWidgets('welcome → hub lists every game and opens a game', (t) async {
@@ -95,8 +95,8 @@ void main() {
     tester(t);
     await t.pumpWidget(await app(locale: 'hi'));
     await t.pump(const Duration(milliseconds: 600));
-    expect(find.text('गिर पज़ल'), findsOneWidget);
-    expect(find.text('Gir Puzzle'), findsNothing);
+    expect(find.text('गिर पक्षी खोज'), findsOneWidget);
+    expect(find.text('Gir Bird Quest'), findsNothing);
   });
 
   test(
@@ -118,7 +118,7 @@ void main() {
   );
 
   // Every painting decodes, at its own size (never blown up past 1200 px).
-  testWidgets('all 14 paintings decode at a sensible size', (t) async {
+  testWidgets('all 10 paintings decode at a sensible size', (t) async {
     final data = WildlifeData.fromJson(
       jsonDecode(readFile('assets/data/wildlife.json')) as Map<String, dynamic>,
     );
@@ -134,7 +134,7 @@ void main() {
 
   // Every picture game works with every painting, not just the first.
   for (final g in allGames.where((g) => g.usesPicture)) {
-    testWidgets('game ${g.id} builds on all 14 paintings', (t) async {
+    testWidgets('game ${g.id} builds on all 10 paintings', (t) async {
       tester(t);
       SharedPreferences.setMockInitialValues({'locale': 'en'});
       final prefs = await SharedPreferences.getInstance();

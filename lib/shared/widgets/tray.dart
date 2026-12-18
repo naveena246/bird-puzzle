@@ -34,6 +34,7 @@ class PagedTray extends StatefulWidget {
     this.rows = 2,
     this.minSlot = 64,
     this.pageLabel,
+    this.vertical = false,
   });
   final List<Object> items;
   final TrayController controller;
@@ -42,6 +43,11 @@ class PagedTray extends StatefulWidget {
   final int rows;
   final double minSlot;
   final String? pageLabel;
+
+  /// A tall, narrow tray (beside the board on a landscape screen): pieces fill
+  /// a few columns, and the page arrows sit under them instead of at the sides.
+  /// [rows] is ignored; it follows from the height.
+  final bool vertical;
 
   @override
   State<PagedTray> createState() => _PagedTrayState();
@@ -55,6 +61,7 @@ class _PagedTrayState extends State<PagedTray> {
     if (widget.items.isEmpty) return const TrayDone();
     final gap = context.s(6);
     final arrow = context.s(44);
+    if (widget.vertical) return _verticalTray(context, gap, arrow);
     return LayoutBuilder(
       builder: (context, c) {
         final availW = c.maxWidth - arrow * 2 - gap * 2;
@@ -114,6 +121,100 @@ class _PagedTrayState extends State<PagedTray> {
                     )
                   : null,
             ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Tall tray: columns of slots, page arrows in a bar underneath.
+  Widget _verticalTray(BuildContext context, double gap, double arrow) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        final n = widget.items.length;
+        // About 80 units a slot, at least two to a row.
+        final cols = ((c.maxWidth + gap) / (context.s(80) + gap)).round().clamp(
+          2,
+          6,
+        );
+        final slot = ((c.maxWidth - gap * (cols - 1)) / cols).clamp(
+          0.0,
+          context.s(150),
+        );
+        int rowsFor(double h) =>
+            ((h + gap) / (slot + gap)).floor().clamp(1, 99);
+        var rows = rowsFor(c.maxHeight);
+        var pages = (n / (cols * rows)).ceil().clamp(1, 999);
+        if (pages > 1) {
+          // Keep room for the arrow bar.
+          rows = rowsFor(c.maxHeight - arrow - gap);
+          pages = (n / (cols * rows)).ceil().clamp(1, 999);
+        }
+        final perPage = cols * rows;
+        if (_page >= pages) _page = pages - 1;
+        final slice = widget.items.skip(_page * perPage).take(perPage).toList();
+        return Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  runAlignment: WrapAlignment.center,
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final id in slice)
+                      SizedBox(
+                        key: widget.controller.keyFor(id),
+                        width: slot,
+                        height: slot,
+                        child: widget.slotBuilder(context, id, slot),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            if (pages > 1) ...[
+              SizedBox(height: gap),
+              SizedBox(
+                height: arrow,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Opacity(
+                      opacity: _page > 0 ? 1 : .35,
+                      child: RoundIconButton(
+                        icon: Icons.chevron_left,
+                        onPressed: _page > 0
+                            ? () => setState(() => _page--)
+                            : () {},
+                        size: 40,
+                      ),
+                    ),
+                    SizedBox(width: context.s(10)),
+                    Text(
+                      '${_page + 1}/$pages',
+                      style: TextStyle(
+                        fontSize: context.s(13),
+                        color: GirColors.earth,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(width: context.s(10)),
+                    Opacity(
+                      opacity: _page < pages - 1 ? 1 : .35,
+                      child: RoundIconButton(
+                        icon: Icons.chevron_right,
+                        onPressed: _page < pages - 1
+                            ? () => setState(() => _page++)
+                            : () {},
+                        size: 40,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ],
         );
       },

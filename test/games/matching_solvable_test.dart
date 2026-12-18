@@ -112,29 +112,16 @@ void main() {
     }
   });
 
-  test('feeding: each animal only takes its own staple food', () {
-    for (final x in data.animals) {
-      expect(x.diet, contains(x.mainFood), reason: x.id);
-    }
-    final peafowl = data.animal('peafowl');
-    expect(peafowl.mainFood, 'seeds');
+  test('feeding: each bird only takes its own food', () {
     for (final d in Difficulty.values) {
       for (var round = 0; round < 200; round++) {
         final e = feedingSetup(
           GameArgs(difficulty: d, sceneIndex: 0, round: round, wildlife: data),
         ).engine;
-        for (final f in e.required) {
-          final owners = [
-            for (final t in e.targets)
-              if (e.accepts(f, t)) t,
-          ];
-          expect(owners, hasLength(1), reason: '$f in $d $round');
-          expect(data.animal(owners.single).mainFood, f);
-        }
-        // Nothing but its staple is ever accepted, e.g. no fruit for a peacock.
-        if (e.targets.contains('peafowl')) {
-          for (final f in e.draggables) {
-            expect(e.accepts(f, 'peafowl'), f == 'seeds', reason: f);
+        for (final f in e.draggables) {
+          for (final t in e.targets) {
+            final own = feedingBirds.firstWhere((b) => b.id == t).food;
+            expect(e.accepts(f, t), f == own, reason: '$f on $t');
           }
         }
       }

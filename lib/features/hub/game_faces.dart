@@ -7,30 +7,36 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/tokens.dart';
 import '../../engines/image_puzzle/jigsaw_geometry.dart';
 import '../../engines/image_puzzle/puzzle_image.dart';
+import '../../games/common/birds.dart';
 import '../../shared/art/painted.dart';
-import '../../shared/art/painted_props.dart';
 
-const _lion = 'assets/puzzles/lion.webp';
-const _leo = 'assets/puzzles/leopard.jpg';
 const _pea = 'assets/puzzles/peacock.jpg';
-const _riv = 'assets/puzzles/river.jpg';
+
+// The six picture-puzzle cards (games 2-5 and 7; card 1 is in hub_art.dart)
+// show the bird paintings the puzzles use.
+const _pigeon = 'assets/puzzles/birds/green_pigeon.webp';
+const _parakeet = 'assets/puzzles/birds/parakeet.webp';
+const _owl = 'assets/puzzles/birds/eagle_owl.webp';
+const _barbet = 'assets/puzzles/birds/barbet.webp';
+const _dove = 'assets/puzzles/birds/spotted_dove.webp';
+const _sandgrouse = 'assets/puzzles/birds/sandgrouse.webp';
 
 /// The painting region each game face is built from. These are the artist's
 /// full-resolution watercolours, so the faces stay sharp at any card size.
 PaintedCrop faceCrop(int id) => switch (id) {
-  2 => const PaintedCrop(_leo, .5, .42, 1.0),
-  3 => const PaintedCrop(_pea, .7, .62, .5),
-  4 => const PaintedCrop(_leo, .45, .2, .6),
-  5 => const PaintedCrop(_riv, .8, .25, .5),
-  6 => const PaintedCrop(_leo, .5, .85, .9),
-  7 => const PaintedCrop(_pea, .5, .5, 1.0),
-  8 => const PaintedCrop(_lion, .5, .3, .95),
-  9 => const PaintedCrop(_lion, .45, .88, .9),
+  2 => const PaintedCrop(_pigeon, .5, .5, 1.0),
+  3 => const PaintedCrop(_parakeet, .5, .5, 1.0),
+  4 => const PaintedCrop(_owl, .5, .5, 1.0),
+  5 => const PaintedCrop(_barbet, .5, .5, 1.0),
+  6 => const PaintedCrop(_owl, .5, .5, 1.0),
+  7 => const PaintedCrop(_dove, .5, .5, 1.0),
+  8 => const PaintedCrop(_sandgrouse, .5, .5, 1.0),
+  9 => const PaintedCrop(_owl, .5, .7, .9),
   10 => const PaintedCrop(_pea, .5, .25, .9),
-  11 => const PaintedCrop(_pea, .3, .5, .9),
-  12 => const PaintedCrop(_lion, .7, .6, .7),
-  13 => const PaintedCrop(_leo, .7, .8, .8),
-  _ => const PaintedCrop(_riv, .5, .5, 1.0),
+  11 => const PaintedCrop(_pigeon, .5, .5, 1.0),
+  12 => const PaintedCrop(_pigeon, .5, .5, 1.0),
+  13 => const PaintedCrop(_dove, .5, .5, 1.0),
+  _ => const PaintedCrop('assets/forest/gir_card.webp', .5, .5, 1.0),
 };
 
 /// Hub card face for games 2-14: a watercolour card with the game's motif.
@@ -81,7 +87,7 @@ class _PaintedFace extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final assets = id == 7 ? const [_lion, _pea] : [faceCrop(id).asset];
+    final assets = id == 7 ? const [_dove, _sandgrouse] : [faceCrop(id).asset];
     final loaded = [for (final a in assets) ref.watch(puzzleImageProvider(a))];
     if (loaded.any((l) => l.value == null)) {
       return const ColoredBox(color: GirColors.sandstone);
@@ -368,13 +374,13 @@ class _MotifPainter extends CustomPainter {
 
     card(
       imgs[0],
-      const PaintedCrop(_lion, .5, .45, .9),
+      const PaintedCrop(_dove, .5, .5, 1.0),
       Offset(size.width * .46, size.height * .29),
       -.09,
     );
     card(
       imgs[1],
-      const PaintedCrop(_pea, .7, .62, .45),
+      const PaintedCrop(_sandgrouse, .5, .5, 1.0),
       Offset(size.width * .54, size.height * .72),
       .07,
     );
@@ -412,37 +418,19 @@ Widget _wash(PaintedCrop crop, {double blur = 0, double scrim = 0}) {
   );
 }
 
-Widget _cut(String animal, double w, {Color? color}) {
-  Widget img = Image.asset(
-    'assets/art/animals/$animal.png',
-    fit: BoxFit.contain,
-    filterQuality: FilterQuality.medium,
-  );
-  if (color != null) {
-    img = ColorFiltered(
-      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-      child: img,
-    );
-  }
-  return SizedBox(width: w, child: img);
-}
-
-/// A cut-out with a cream sticker edge.
-Widget _sticker(String animal, double w) => Stack(
-  alignment: Alignment.center,
-  children: [
-    Transform.scale(scale: 1.08, child: _cut(animal, w, color: _cream)),
-    _cut(animal, w),
-  ],
+Widget _bird(String id, double w, {Color? color}) => SizedBox(
+  width: w,
+  height: w,
+  child: birdPicture(id, color: color),
 );
 
-Widget _prop(String name, double w) => SizedBox(
-  width: w,
-  child: Image.asset(
-    'assets/art/props/$name.png',
-    fit: BoxFit.contain,
-    filterQuality: FilterQuality.medium,
-  ),
+/// A bird cut-out with a cream sticker edge.
+Widget _birdSticker(String id, double w) => Stack(
+  alignment: Alignment.center,
+  children: [
+    Transform.scale(scale: 1.08, child: _bird(id, w, color: _cream)),
+    _bird(id, w),
+  ],
 );
 
 class _ComposedFace extends StatelessWidget {
@@ -476,11 +464,11 @@ class _ComposedFace extends StatelessWidget {
                       _wash(crop),
                       Align(
                         alignment: const Alignment(-.85, .85),
-                        child: _cut('lion', w * .52),
+                        child: _bird('peafowl', w * .52),
                       ),
                       Align(
                         alignment: const Alignment(.92, .88),
-                        child: _cut('chital', w * .3),
+                        child: _bird('spotted_owlet', w * .34),
                       ),
                     ],
                   ),
@@ -492,23 +480,23 @@ class _ComposedFace extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _cut('lion', w * .34, color: ink),
-                        _cut('chital', w * .22, color: ink),
-                        _cut('peafowl', w * .26, color: ink),
+                        _bird('peafowl', w * .32, color: ink),
+                        _bird('spotted_owlet', w * .26, color: ink),
+                        _bird('pitta', w * .28, color: ink),
                       ],
                     ),
                   ),
                 ),
               ],
             );
-          case 9: // Footprints: an animal above, two prints on clay discs
-            Widget disc(String print) => Container(
-              width: w * .36,
-              height: w * .36,
-              padding: EdgeInsets.all(w * .06),
+          case 9: // Footprints: a bird above, two pairs of feet on discs
+            Widget disc(String bird) => Container(
+              width: w * .38,
+              height: w * .38,
+              padding: EdgeInsets.all(w * .05),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFFE9D3A0),
+                color: _cream,
                 border: Border.all(color: const Color(0x66614535), width: 2),
                 boxShadow: const [
                   BoxShadow(
@@ -518,25 +506,25 @@ class _ComposedFace extends StatelessWidget {
                   ),
                 ],
               ),
-              child: _prop(print, w * .24),
+              child: Image.asset('assets/legs/$bird.webp'),
             );
             return Stack(
               fit: StackFit.expand,
               children: [
-                _wash(crop),
+                _wash(crop, blur: 5, scrim: .16),
                 Align(
-                  alignment: const Alignment(-.7, -.62),
-                  child: _cut('leopard', w * .6),
+                  alignment: const Alignment(0, -.62),
+                  child: _birdSticker('kingfisher', w * .7),
                 ),
                 Positioned(
-                  left: w * .09,
+                  left: w * .08,
                   bottom: h * .05,
-                  child: disc('print_leopard'),
+                  child: disc('kingfisher'),
                 ),
                 Positioned(
-                  right: w * .09,
+                  right: w * .08,
                   bottom: h * .05,
-                  child: disc('print_deer'),
+                  child: disc('barbet'),
                 ),
               ],
             );
@@ -564,7 +552,10 @@ class _ComposedFace extends StatelessWidget {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(10),
-                        child: HabitatPicture(habitat),
+                        child: Image.asset(
+                          'assets/home/$habitat.webp',
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   ),
@@ -573,20 +564,20 @@ class _ComposedFace extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 _wash(crop, blur: 6, scrim: .18),
-                tile('woodland', w * .08, h * .07, -.07),
-                tile('grassland', w * .24, h * .38, .06),
-                tile('water', w * .1, h * .69, -.04),
+                tile('banyan', w * .08, h * .07, -.07),
+                tile('neem', w * .24, h * .38, .06),
+                tile('palash', w * .1, h * .69, -.04),
               ],
             );
-          case 11: // Build the Animal: a lion cut into four loose parts
-            final dw = w * .84, dh = dw / 1.95;
+          case 11: // Build the Bird: a barbet cut into four loose parts
+            final dw = w * .84, dh = dw;
             Widget part(int qx, int qy) {
               final dx = (qx == 0 ? -1 : 1) * w * .04;
               final dy = (qy == 0 ? -1 : 1) * w * .045;
               final rot = (qx == qy ? -.05 : .05);
               return Positioned(
                 left: (w - dw) / 2,
-                top: h * .32,
+                top: (h - dh) / 2,
                 child: Transform.translate(
                   offset: Offset(dx, dy),
                   child: Transform.rotate(
@@ -606,8 +597,8 @@ class _ComposedFace extends StatelessWidget {
                         width: dw,
                         height: dh,
                         child: Image.asset(
-                          'assets/art/animals/lion.png',
-                          fit: BoxFit.fill,
+                          birdAsset('barbet'),
+                          fit: BoxFit.contain,
                           filterQuality: FilterQuality.medium,
                         ),
                       ),
@@ -619,46 +610,38 @@ class _ComposedFace extends StatelessWidget {
             return Stack(
               fit: StackFit.expand,
               children: [
-                _wash(crop, blur: 5, scrim: .22),
+                const ColoredBox(color: Colors.white),
                 part(0, 0),
                 part(1, 0),
                 part(0, 1),
                 part(1, 1),
               ],
             );
-          case 12: // Feeding Time: animals on the left, their food on the right
+          case 12: // Feeding Time: birds on the left, their food on the right
+            Widget at(String id, double left, double top, double size) =>
+                Positioned(
+                  left: w * left,
+                  top: h * top,
+                  width: w * size,
+                  height: w * size,
+                  child: Image.asset('assets/feeding/$id.webp'),
+                );
             return Stack(
               fit: StackFit.expand,
               children: [
-                _wash(crop, blur: 5, scrim: .12),
+                const ColoredBox(color: Colors.white),
                 CustomPaint(painter: _ArrowsPainter()),
-                Positioned(
-                  left: w * .05,
-                  top: h * .07,
-                  child: _sticker('chital', w * .42),
-                ),
-                Positioned(
-                  left: w * .07,
-                  top: h * .52,
-                  child: _sticker('langur', w * .34),
-                ),
-                Positioned(
-                  right: w * .09,
-                  top: h * .14,
-                  child: _prop('food_grass', w * .3),
-                ),
-                Positioned(
-                  right: w * .12,
-                  top: h * .6,
-                  child: _prop('food_fruit', w * .24),
-                ),
+                at('osprey', .04, .08, .44),
+                at('sunbird', .05, .53, .40),
+                at('fish', .59, .15, .34),
+                at('flower', .60, .60, .32),
               ],
             );
           case 13: // Know My Name: animals beside blank name plates
             Widget row(String animal) => Expanded(
               child: Row(
                 children: [
-                  Expanded(child: Center(child: _sticker(animal, w * .34))),
+                  Expanded(child: Center(child: _birdSticker(animal, w * .34))),
                   Expanded(
                     child: Center(
                       child: Container(
@@ -692,40 +675,20 @@ class _ComposedFace extends StatelessWidget {
             return Stack(
               fit: StackFit.expand,
               children: [
-                _wash(crop, blur: 6, scrim: .16),
+                const ColoredBox(color: Colors.white),
                 Padding(
                   padding: EdgeInsets.symmetric(
                     vertical: h * .04,
                     horizontal: w * .03,
                   ),
                   child: Column(
-                    children: [row('lion'), row('leopard'), row('peafowl')],
+                    children: [row('barbet'), row('parakeet'), row('pitta')],
                   ),
                 ),
               ],
             );
-          default: // 14 · Build the Gir Forest: the scene, animals ready to place
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                _wash(crop),
-                Positioned(
-                  left: w * .03,
-                  bottom: h * .05,
-                  child: _sticker('lion', w * .4),
-                ),
-                Positioned(
-                  left: w * .42,
-                  bottom: h * .07,
-                  child: _sticker('chital', w * .24),
-                ),
-                Positioned(
-                  right: w * .03,
-                  bottom: h * .06,
-                  child: _sticker('peafowl', w * .27),
-                ),
-              ],
-            );
+          default: // 14 · Build the Gir Forest: birds at home in the scene
+            return _wash(crop);
         }
       },
     );
@@ -838,7 +801,7 @@ class _ArrowsPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.2
       ..strokeCap = StrokeCap.round
-      ..color = _cream;
+      ..color = GirColors.earth;
     void arrow(Offset a, Offset b) {
       final path = Path()
         ..moveTo(a.dx, a.dy)

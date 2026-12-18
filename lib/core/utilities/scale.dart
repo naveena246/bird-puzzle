@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Responsive scale: all sizes are authored for a 390dp-wide portrait phone and
-/// multiplied by [Scale.of(context)] so kiosk screens (up to 2160x3840) get
-/// proportionally larger touch targets and type.
+/// Responsive scale: all sizes are authored for a phone that is 390dp across its
+/// shorter side and multiplied by [Scale.of(context)], so kiosk screens (up to
+/// 2160x3840, portrait or landscape) get proportionally larger touch targets
+/// and type.
 class Scale extends InheritedWidget {
   const Scale({super.key, required this.factor, required super.child});
   final double factor;
@@ -10,7 +11,7 @@ class Scale extends InheritedWidget {
   static double of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<Scale>()?.factor ?? 1.0;
 
-  /// Compute factor from the frame width.
+  /// Compute the factor from the frame's shorter side.
   static double forWidth(double w) => (w / 390).clamp(0.85, 6.0);
 
   @override

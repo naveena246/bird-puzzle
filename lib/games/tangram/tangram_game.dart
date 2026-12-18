@@ -7,11 +7,11 @@ import '../../app/providers.dart';
 import '../../core/audio/audio_service.dart';
 import '../../core/difficulty.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/utilities/scale.dart';
 import '../../engines/object_placement/placement_engine.dart';
 import '../../shared/controllers/game_session.dart';
 import '../../shared/widgets/drag_host.dart';
 import '../../shared/widgets/surfaces.dart';
+import '../../shared/widgets/board_tray.dart';
 import '../../shared/widgets/tray.dart';
 import '../game_def.dart';
 import 'tangram_figures.dart';
@@ -122,75 +122,52 @@ class _TangramGameState extends ConsumerState<TangramGame> {
     return DragHost(
       child: LayoutBuilder(
         builder: (context, c) {
-          final pad = context.s(8);
-          final trayH = (c.maxHeight * .24).clamp(
-            context.s(110),
-            context.s(360),
-          );
-          final side = math.min(
-            c.maxWidth - pad * 2,
-            c.maxHeight - trayH - pad * 3,
-          );
-          return Padding(
-            padding: EdgeInsets.all(pad),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: ParchmentPanel(
-                      padding: EdgeInsets.zero,
-                      color: const Color(0xFFEFE0B8),
-                      child: SizedBox.square(
-                        key: boardKey,
-                        dimension: side,
-                        child: CustomPaint(
-                          painter: _BoardPainter(
-                            figure,
-                            engine.placed.keys.toSet(),
-                            guide: guide,
-                            peek: peeking,
-                            done: done,
+          final split = TraySplit.of(context, c);
+          final side = math.min(split.availW, split.availH);
+          return BoardTray(
+            split: split,
+            board: ParchmentPanel(
+              padding: EdgeInsets.zero,
+              color: const Color(0xFFEFE0B8),
+              child: SizedBox.square(
+                key: boardKey,
+                dimension: side,
+                child: CustomPaint(
+                  painter: _BoardPainter(
+                    figure,
+                    engine.placed.keys.toSet(),
+                    guide: guide,
+                    peek: peeking,
+                    done: done,
+                  ),
+                ),
+              ),
+            ),
+            tray: TrayPanel(
+              child: engine.loose.isEmpty
+                  ? const TrayDone()
+                  : PagedTray(
+                      items: [for (final i in engine.loose) i.id],
+                      controller: tray,
+                      vertical: split.side,
+                      rows: split.rows(context),
+                      slotBuilder: (ctx, id, slot) {
+                        id as String;
+                        if (id == dragging) {
+                          return const SizedBox.shrink();
+                        }
+                        final b = bounds[id]!;
+                        // Show every tray piece at the same scale so sizes can be compared.
+                        final k = slot * .9 / .42;
+                        return DragSource(
+                          enabled: dragging == null && !done,
+                          sessionBuilder: (ctx) => _session(ctx, id, side),
+                          child: Center(
+                            child: _pieceView(id, b.width * k, b.height * k),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
-                  ),
-                ),
-                SizedBox(height: pad),
-                SizedBox(
-                  height: trayH,
-                  child: TrayPanel(
-                    child: engine.loose.isEmpty
-                        ? const TrayDone()
-                        : PagedTray(
-                            items: [for (final i in engine.loose) i.id],
-                            controller: tray,
-                            rows: trayH > context.s(200) ? 2 : 1,
-                            slotBuilder: (ctx, id, slot) {
-                              id as String;
-                              if (id == dragging) {
-                                return const SizedBox.shrink();
-                              }
-                              final b = bounds[id]!;
-                              // Show every tray piece at the same scale so sizes can be compared.
-                              final k = slot * .9 / .42;
-                              return DragSource(
-                                enabled: dragging == null && !done,
-                                sessionBuilder: (ctx) =>
-                                    _session(ctx, id, side),
-                                child: Center(
-                                  child: _pieceView(
-                                    id,
-                                    b.width * k,
-                                    b.height * k,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                  ),
-                ),
-              ],
             ),
           );
         },

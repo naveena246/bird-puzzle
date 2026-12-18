@@ -1,6 +1,6 @@
 # ગીરની પઝલ | Gir Puzzle
 
-Offline wildlife puzzle kiosk app for Gujarat Tourism (Sasan Gir). Flutter, portrait-first, Gujarati default with English.
+Offline wildlife puzzle kiosk app for Gujarat Tourism (Sasan Gir). Flutter, runs on both portrait (1080x1920) and landscape (1920x1080) kiosks, Gujarati default with English.
 
 ## Status at a glance
 

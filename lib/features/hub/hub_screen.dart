@@ -15,6 +15,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../shared/art/painted.dart';
 import '../../shared/widgets/brand_logo.dart';
 import '../../shared/widgets/gir_button.dart';
+import '../../shared/widgets/side_scroll.dart';
 import '../../shared/widgets/surfaces.dart';
 import '../settings/settings_sheet.dart';
 import '../../shared/widgets/frosted.dart';
@@ -261,7 +262,10 @@ class _HubScreenState extends ConsumerState<HubScreen> {
         controller: _scroll,
         padding: _listPadding,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+          // Two across on a portrait kiosk, more on a landscape one.
+          crossAxisCount: (MediaQuery.sizeOf(context).width / context.s(170))
+              .floor()
+              .clamp(2, 6),
           mainAxisSpacing: context.s(14),
           crossAxisSpacing: context.s(14),
           childAspectRatio: .64,
@@ -309,6 +313,129 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     final l = AppLocalizations.of(context);
     final current = _games[_index];
     final gutter = context.s(16);
+    final size = MediaQuery.sizeOf(context);
+    // Landscape kiosk: the cards fill the left, the controls sit on the right.
+    final wide = size.width > size.height * 1.05;
+    final isDeck = _view == _HubView.deck;
+    final Widget header = Padding(
+      padding: EdgeInsets.fromLTRB(gutter, context.s(8), gutter, context.s(4)),
+      child: Row(
+        children: [
+          RoundIconButton(
+            icon: Icons.home_rounded,
+            onPressed: widget.onHome,
+            tooltip: l.home,
+          ),
+          SizedBox(width: context.s(10)),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: WoodSign(text: l.chooseGame, fontSize: 22, maxLines: 1),
+            ),
+          ),
+          SizedBox(width: context.s(10)),
+          // The logo is the Settings button.
+          BrandLogo(
+            onTap: () => showSettingsSheet(context),
+            semanticLabel: l.settings,
+          ),
+        ],
+      ),
+    );
+    final Widget deck = ScrollConfiguration(
+      behavior: ScrollConfiguration.of(context).copyWith(
+        dragDevices: {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+          PointerDeviceKind.stylus,
+        },
+      ),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final pageW = c.maxWidth * _fraction;
+          final maxH = c.maxHeight - context.s(24);
+          final cw = math.min(pageW / .56, maxH * 2 / 3);
+          final ch = cw * 1.5;
+          Rect rectOf(int i) {
+            final d = i - _page;
+            final s = (1 - .12 * d.abs()).clamp(.64, 1.0);
+            return Rect.fromCenter(
+              center: Offset(c.maxWidth / 2 + d * pageW, c.maxHeight / 2),
+              width: cw * s,
+              height: ch * s,
+            );
+          }
+
+          // Farthest first, so the focused card paints last (top).
+          final shown = [
+            for (var i = 0; i < _games.length; i++)
+              if ((i - _page).abs() <= 3) i,
+          ]..sort((a, b) => (b - _page).abs().compareTo((a - _page).abs()));
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapUp: (t) {
+              // Topmost card under the finger wins.
+              for (final i in shown.reversed) {
+                if (rectOf(i).contains(t.localPosition)) {
+                  i == _index ? _play(_games[i]) : _go(i);
+                  return;
+                }
+              }
+            },
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                // Soft green glow behind the deck, for depth.
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          center: Alignment.center,
+                          radius: .72,
+                          colors: [
+                            const Color(0x663C7A52),
+                            const Color(0x223C7A52),
+                            const Color(0x003C7A52),
+                          ],
+                          stops: const [0, .55, 1],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // Invisible pager: provides swipe/drag + snapping.
+                Positioned.fill(
+                  child: PageView.builder(
+                    controller: _pc,
+                    itemCount: _games.length,
+                    itemBuilder: (_, _) => const SizedBox.expand(),
+                  ),
+                ),
+                IgnorePointer(
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      for (final i in shown)
+                        Positioned.fromRect(
+                          rect: rectOf(i),
+                          child: _DeckCard(
+                            game: _games[i],
+                            number: i + 1,
+                            ribbon: l.comingSoon,
+                            focus: (1 - (i - _page).abs()).clamp(0.0, 1.0),
+                            shade: ((i - _page).abs() * .2).clamp(0.0, .55),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -324,160 +451,175 @@ class _HubScreenState extends ConsumerState<HubScreen> {
           ),
         ),
         SafeArea(
-          child: Column(
-            children: [
-              // Header: home, title, settings.
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  gutter,
-                  context.s(8),
-                  gutter,
-                  context.s(4),
-                ),
-                child: Row(
+          child: wide && isDeck
+              ? _wideDeck(l, current, header, deck, size.width)
+              : Column(
                   children: [
-                    RoundIconButton(
-                      icon: Icons.home_rounded,
-                      onPressed: widget.onHome,
-                      tooltip: l.home,
-                    ),
-                    SizedBox(width: context.s(10)),
-                    Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: WoodSign(
-                          text: l.chooseGame,
-                          fontSize: 22,
-                          maxLines: 1,
+                    // Header: home, title, settings.
+                    header,
+                    _toolbar(l),
+                    // Overlapping deck: no gaps, centre card on top.
+                    if (isDeck) ...[
+                      Expanded(child: deck),
+                      // Title and how-to line for the focused card, between arrows.
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          gutter,
+                          0,
+                          gutter,
+                          context.s(8),
                         ),
-                      ),
-                    ),
-                    SizedBox(width: context.s(10)),
-                    // The logo is the Settings button.
-                    BrandLogo(
-                      onTap: () => showSettingsSheet(context),
-                      semanticLabel: l.settings,
-                    ),
-                  ],
-                ),
-              ),
-              _toolbar(l),
-              // Overlapping deck: no gaps, centre card on top.
-              if (_view == _HubView.deck) ...[
-                Expanded(
-                  child: ScrollConfiguration(
-                    behavior: ScrollConfiguration.of(context).copyWith(
-                      dragDevices: {
-                        PointerDeviceKind.touch,
-                        PointerDeviceKind.mouse,
-                        PointerDeviceKind.stylus,
-                      },
-                    ),
-                    child: LayoutBuilder(
-                      builder: (context, c) {
-                        final pageW = c.maxWidth * _fraction;
-                        final maxH = c.maxHeight - context.s(24);
-                        final cw = math.min(pageW / .56, maxH * 2 / 3);
-                        final ch = cw * 1.5;
-                        Rect rectOf(int i) {
-                          final d = i - _page;
-                          final s = (1 - .12 * d.abs()).clamp(.64, 1.0);
-                          return Rect.fromCenter(
-                            center: Offset(
-                              c.maxWidth / 2 + d * pageW,
-                              c.maxHeight / 2,
+                        child: Row(
+                          children: [
+                            _Arrow(
+                              icon: Icons.chevron_left_rounded,
+                              enabled: _index > 0,
+                              onTap: () => _go(_index - 1),
                             ),
-                            width: cw * s,
-                            height: ch * s,
-                          );
-                        }
-
-                        // Farthest first, so the focused card paints last (top).
-                        final shown =
-                            [
-                              for (var i = 0; i < _games.length; i++)
-                                if ((i - _page).abs() <= 3) i,
-                            ]..sort(
-                              (a, b) => (b - _page).abs().compareTo(
-                                (a - _page).abs(),
-                              ),
-                            );
-                        return GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTapUp: (t) {
-                            // Topmost card under the finger wins.
-                            for (final i in shown.reversed) {
-                              if (rectOf(i).contains(t.localPosition)) {
-                                i == _index ? _play(_games[i]) : _go(i);
-                                return;
-                              }
-                            }
-                          },
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              // Soft green glow behind the deck, for depth.
-                              Positioned.fill(
-                                child: IgnorePointer(
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      gradient: RadialGradient(
-                                        center: Alignment.center,
-                                        radius: .72,
-                                        colors: [
-                                          const Color(0x663C7A52),
-                                          const Color(0x223C7A52),
-                                          const Color(0x003C7A52),
-                                        ],
-                                        stops: const [0, .55, 1],
+                            Expanded(
+                              child: SizedBox(
+                                height: context.s(106),
+                                child: AnimatedSwitcher(
+                                  duration: GirDurations.medium,
+                                  child: Column(
+                                    key: ValueKey(current.id),
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        current.title(l),
+                                        textAlign: TextAlign.center,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: context.s(28),
+                                          fontWeight: FontWeight.w700,
+                                          color: GirColors.ivory,
+                                          height: 1.1,
+                                        ),
                                       ),
-                                    ),
+                                      SizedBox(height: context.s(4)),
+                                      Text(
+                                        current.how(l),
+                                        textAlign: TextAlign.center,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: context.s(15),
+                                          color: GirColors.sandstone,
+                                          height: 1.2,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
-                              // Invisible pager: provides swipe/drag + snapping.
-                              Positioned.fill(
-                                child: PageView.builder(
-                                  controller: _pc,
-                                  itemCount: _games.length,
-                                  itemBuilder: (_, _) =>
-                                      const SizedBox.expand(),
-                                ),
-                              ),
-                              IgnorePointer(
-                                child: Stack(
-                                  clipBehavior: Clip.none,
-                                  children: [
-                                    for (final i in shown)
-                                      Positioned.fromRect(
-                                        rect: rectOf(i),
-                                        child: _DeckCard(
-                                          game: _games[i],
-                                          number: i + 1,
-                                          ribbon: l.comingSoon,
-                                          focus: (1 - (i - _page).abs()).clamp(
-                                            0.0,
-                                            1.0,
-                                          ),
-                                          shade: ((i - _page).abs() * .2).clamp(
-                                            0.0,
-                                            .55,
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ],
+                            ),
+                            _Arrow(
+                              icon: Icons.chevron_right_rounded,
+                              enabled: _index < _games.length - 1,
+                              onTap: () => _go(_index + 1),
+                            ),
+                          ],
+                        ),
+                      ),
+                      // Play (gold) or Coming soon (brown).
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          context.s(20),
+                          0,
+                          context.s(20),
+                          context.s(8),
+                        ),
+                        child: GirButton(
+                          label: current.needsArt ? l.comingSoon : l.playNow,
+                          icon: current.needsArt
+                              ? Icons.hourglass_empty_rounded
+                              : Icons.play_arrow_rounded,
+                          style: current.needsArt
+                              ? GirButtonStyle.wood
+                              : GirButtonStyle.gold,
+                          onPressed: () => _play(current),
+                          expand: true,
+                        ),
+                      ),
+                      _Dots(count: _games.length, page: _page),
+                      SizedBox(height: context.s(12)),
+                    ] else
+                      Expanded(
+                        child: _view == _HubView.list
+                            ? _listView(l)
+                            : _tileView(l),
+                      ),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  /// The deck on a landscape screen: cards on the left, and on the right the
+  /// header, filter, the focused game's name and how to play it, and Play.
+  Widget _wideDeck(
+    AppLocalizations l,
+    GameDef current,
+    Widget header,
+    Widget deck,
+    double width,
+  ) {
+    final gutter = context.s(16);
+    final panelW = (width * .38).clamp(context.s(250), context.s(440));
+    return Row(
+      children: [
+        // Clipped, so the side cards never slide under the panel.
+        Expanded(child: ClipRect(child: deck)),
+        SizedBox(
+          width: panelW,
+          child: SideScroll(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                header,
+                _toolbar(l),
+                SizedBox(height: context.s(8)),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: gutter),
+                  child: AnimatedSwitcher(
+                    duration: GirDurations.medium,
+                    child: Column(
+                      key: ValueKey(current.id),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          current.title(l),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: context.s(24),
+                            fontWeight: FontWeight.w700,
+                            color: GirColors.ivory,
+                            height: 1.1,
                           ),
-                        );
-                      },
+                        ),
+                        SizedBox(height: context.s(4)),
+                        Text(
+                          current.how(l),
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: context.s(14),
+                            color: GirColors.sandstone,
+                            height: 1.2,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-                // Title and how-to line for the focused card, between arrows.
+                SizedBox(height: context.s(10)),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(gutter, 0, gutter, context.s(8)),
+                  padding: EdgeInsets.symmetric(horizontal: gutter),
                   child: Row(
                     children: [
                       _Arrow(
@@ -485,44 +627,21 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                         enabled: _index > 0,
                         onTap: () => _go(_index - 1),
                       ),
+                      SizedBox(width: context.s(6)),
                       Expanded(
-                        child: SizedBox(
-                          height: context.s(106),
-                          child: AnimatedSwitcher(
-                            duration: GirDurations.medium,
-                            child: Column(
-                              key: ValueKey(current.id),
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  current.title(l),
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: context.s(28),
-                                    fontWeight: FontWeight.w700,
-                                    color: GirColors.ivory,
-                                    height: 1.1,
-                                  ),
-                                ),
-                                SizedBox(height: context.s(4)),
-                                Text(
-                                  current.how(l),
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: context.s(15),
-                                    color: GirColors.sandstone,
-                                    height: 1.2,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                        child: GirButton(
+                          label: current.needsArt ? l.comingSoon : l.playNow,
+                          icon: current.needsArt
+                              ? Icons.hourglass_empty_rounded
+                              : Icons.play_arrow_rounded,
+                          style: current.needsArt
+                              ? GirButtonStyle.wood
+                              : GirButtonStyle.gold,
+                          onPressed: () => _play(current),
+                          expand: true,
                         ),
                       ),
+                      SizedBox(width: context.s(6)),
                       _Arrow(
                         icon: Icons.chevron_right_rounded,
                         enabled: _index < _games.length - 1,
@@ -531,33 +650,11 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     ],
                   ),
                 ),
-                // Play (gold) or Coming soon (brown).
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    context.s(20),
-                    0,
-                    context.s(20),
-                    context.s(8),
-                  ),
-                  child: GirButton(
-                    label: current.needsArt ? l.comingSoon : l.playNow,
-                    icon: current.needsArt
-                        ? Icons.hourglass_empty_rounded
-                        : Icons.play_arrow_rounded,
-                    style: current.needsArt
-                        ? GirButtonStyle.wood
-                        : GirButtonStyle.gold,
-                    onPressed: () => _play(current),
-                    expand: true,
-                  ),
-                ),
+                SizedBox(height: context.s(10)),
                 _Dots(count: _games.length, page: _page),
-                SizedBox(height: context.s(12)),
-              ] else
-                Expanded(
-                  child: _view == _HubView.list ? _listView(l) : _tileView(l),
-                ),
-            ],
+                SizedBox(height: context.s(8)),
+              ],
+            ),
           ),
         ),
       ],

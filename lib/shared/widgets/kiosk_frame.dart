@@ -1,12 +1,16 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants/kiosk_constants.dart';
 import '../../core/utilities/scale.dart';
 
-/// Keeps the experience a portrait kiosk frame. On a tall screen it fills the
-/// window; on wide windows (desktop, tablets in landscape) it centres a portrait
-/// frame. [Scale] is derived from the frame width so everything stays
-/// proportional from a 360dp phone to a 2160px kiosk.
+/// Fills the whole window, in either orientation, and sets the [Scale].
+///
+/// The same app runs on a portrait kiosk (1080 x 1920) and a landscape kiosk
+/// (1920 x 1080). Sizes are scaled from the SHORTER side of the window, so
+/// buttons and type are the same physical size on both, and screens use
+/// `MediaQuery.size` (or a `LayoutBuilder`) to switch between their tall and
+/// wide layouts.
 class KioskFrame extends StatelessWidget {
   const KioskFrame({super.key, required this.child});
   final Widget child;
@@ -17,30 +21,15 @@ class KioskFrame extends StatelessWidget {
       color: const Color(0xFF0D1B14),
       child: LayoutBuilder(
         builder: (context, c) {
-          final maxW = c.maxHeight * KioskDefaults.maxFrameAspect;
-          final w = c.maxWidth > maxW ? maxW : c.maxWidth;
-          final framed = w < c.maxWidth - 1;
-          // Logical size for scale: phones (~390dp) are scale 1; big kiosks scale up.
-          final factor = Scale.forWidth(w);
-          final content = MediaQuery(
+          final factor = Scale.forWidth(math.min(c.maxWidth, c.maxHeight));
+          return MediaQuery(
             data: MediaQuery.of(context).copyWith(
-              size: Size(w, c.maxHeight),
+              size: Size(c.maxWidth, c.maxHeight),
               textScaler: const TextScaler.linear(1),
             ),
-            child: Scale(factor: factor, child: child),
-          );
-          return Center(
-            child: DecoratedBox(
-              decoration: framed
-                  ? const BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(color: Color(0x88000000), blurRadius: 40),
-                      ],
-                    )
-                  : const BoxDecoration(),
-              child: ClipRect(
-                child: SizedBox(width: w, height: c.maxHeight, child: content),
-              ),
+            child: Scale(
+              factor: factor,
+              child: ClipRect(child: child),
             ),
           );
         },

@@ -44,12 +44,12 @@ void main() {
   });
 
   test(
-    'there are 14 paintings, each named and with facts in all languages',
+    'there are 10 paintings, each named and with facts in all languages',
     () {
-      expect(data.scenes.length, 14);
+      expect(data.scenes.length, 10);
       expect(
         {for (final s in data.scenes) s.id}.length,
-        14,
+        10,
         reason: 'unique ids',
       );
       for (final s in data.scenes) {
@@ -133,20 +133,16 @@ void main() {
     });
   });
 
-  test('footprint round never offers two prints that look the same', () {
+  test('each pair of feet belongs to exactly one bird on the board', () {
     for (final d in Difficulty.values) {
       for (var round = 0; round < 60; round++) {
         final e = footprintSetup(
           GameArgs(difficulty: d, sceneIndex: 0, round: round, wildlife: data),
         ).engine;
-        final kinds = [
-          for (final id in e.draggables) data.animal(id).footprint.kind,
-        ];
-        expect(
-          kinds.toSet().length,
-          kinds.length,
-          reason: '$d round $round has duplicate print kinds $kinds',
-        );
+        for (final legs in e.required) {
+          expect(e.targets.where((t) => e.accepts(legs, t)), hasLength(1));
+        }
+        expect(e.targets.toSet(), hasLength(e.targets.length));
       }
     }
   });

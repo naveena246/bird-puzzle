@@ -10,7 +10,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'गिर पज़ल';
+  String get appTitle => 'गिर पक्षी खोज';
 
   @override
   String get tourismBrand => 'गुजरात पर्यटन · सासण गिर';
@@ -25,7 +25,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get locationLine => 'सासण गिर, भारत';
 
   @override
-  String get tagline => 'वन्यजीवन को जानें, खेलते-खेलते सीखें।';
+  String get tagline => 'जंगल के पंखों को जानें';
 
   @override
   String get startExploring => 'खोज शुरू करें';
@@ -261,43 +261,43 @@ class AppLocalizationsHi extends AppLocalizations {
   String get game8Title => 'परछाईं मिलाएँ';
 
   @override
-  String get game8How => 'हर जानवर को उसकी परछाईं पर खींचें।';
+  String get game8How => 'हर पक्षी को उसकी परछाईं पर खींचें।';
 
   @override
   String get game9Title => 'पदचिह्न पहचानें';
 
   @override
-  String get game9How => 'हर पदचिह्न को उस जानवर तक खींचें जिसने उसे बनाया।';
+  String get game9How => 'पैरों की हर जोड़ी को उसके पक्षी तक खींचें।';
 
   @override
   String get game10Title => 'मेरा घर खोजें';
 
   @override
-  String get game10How => 'हर जानवर को उस जगह तक खींचें जहाँ वह रहता है।';
+  String get game10How => 'हर पक्षी को उसके घर तक खींचें।';
 
   @override
-  String get game11Title => 'जानवर बनाएँ';
+  String get game11Title => 'पक्षी बनाएँ';
 
   @override
-  String get game11How => 'टुकड़ों को रूपरेखा पर खींचकर जानवर बनाएँ।';
+  String get game11How => 'टुकड़ों को रूपरेखा पर खींचकर पक्षी बनाएँ।';
 
   @override
   String get game12Title => 'खाने का समय';
 
   @override
-  String get game12How => 'हर भोजन को उस जानवर तक खींचें जो उसे खाता है।';
+  String get game12How => 'हर भोजन को उस पक्षी तक खींचें जो उसे खाता है।';
 
   @override
   String get game13Title => 'मेरा नाम पहचानें';
 
   @override
-  String get game13How => 'हर नाम को सही जानवर पर खींचें।';
+  String get game13How => 'हर नाम को सही पक्षी पर खींचें।';
 
   @override
   String get game14Title => 'गिर का जंगल बनाएँ';
 
   @override
-  String get game14How => 'हर जानवर को जंगल में उसके रहने की जगह तक खींचें।';
+  String get game14How => 'हर पक्षी को जंगल में उसके रहने की जगह तक खींचें।';
 
   @override
   String get comingSoon => 'जल्द आ रहा है';

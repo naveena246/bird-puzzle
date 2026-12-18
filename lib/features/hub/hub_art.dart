@@ -18,16 +18,17 @@ PaintedCrop hubCrop(int gameId) => switch (gameId) {
   _ => PaintedCrop.forest,
 };
 
-/// Portrait crops of the four bundled watercolour paintings. Card 1 of the hub
-/// deck uses its crop directly; games 2-14 have faces built in game_faces.dart.
+/// Portrait crops of the bundled watercolour paintings. Card 1 of the hub deck
+/// uses its crop directly; games 2-14 have faces built in game_faces.dart. The
+/// six picture-puzzle games (1-5 and 7) show the bird paintings.
 PaintedCrop posterCrop(int gameId) => switch (gameId) {
-  1 => const PaintedCrop('assets/puzzles/lion.webp', .5, .5, 1.0),
-  2 => const PaintedCrop('assets/puzzles/leopard.jpg', .5, .5, 1.0),
-  3 => const PaintedCrop('assets/puzzles/peacock.jpg', .45, .5, .95),
-  4 => const PaintedCrop('assets/puzzles/peacock.jpg', .72, .6, .6),
-  5 => const PaintedCrop('assets/puzzles/river.jpg', .72, .3, .62),
+  1 => const PaintedCrop('assets/puzzles/birds/peafowl.webp', .5, .5, 1.0),
+  2 => const PaintedCrop('assets/puzzles/birds/green_pigeon.webp', .5, .5, 1.0),
+  3 => const PaintedCrop('assets/puzzles/birds/parakeet.webp', .5, .5, 1.0),
+  4 => const PaintedCrop('assets/puzzles/birds/eagle_owl.webp', .5, .5, 1.0),
+  5 => const PaintedCrop('assets/puzzles/birds/barbet.webp', .5, .5, 1.0),
   6 => const PaintedCrop('assets/puzzles/river.jpg', .5, .72, .8),
-  7 => const PaintedCrop('assets/puzzles/river.jpg', .5, .5, 1.0),
+  7 => const PaintedCrop('assets/puzzles/birds/spotted_dove.webp', .5, .5, 1.0),
   8 => const PaintedCrop('assets/puzzles/lion.webp', .72, .62, .62),
   9 => const PaintedCrop('assets/puzzles/leopard.jpg', .6, .75, .62),
   10 => const PaintedCrop('assets/puzzles/peacock.jpg', .6, .25, .8),

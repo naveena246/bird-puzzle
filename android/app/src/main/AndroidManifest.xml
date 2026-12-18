@@ -13,7 +13,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:screenOrientation="userPortrait"
+            android:screenOrientation="fullUser"
             android:taskAffinity="in.gujarat.tourism.gir_puzzle.kiosk"
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
@@ -52,14 +52,14 @@
             android:process=":watchdog"
             android:exported="false"
             android:excludeFromRecents="true"
-            android:screenOrientation="userPortrait"
+            android:screenOrientation="fullUser"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
         <activity
             android:name=".SafeModeActivity"
             android:taskAffinity="in.gujarat.tourism.gir_puzzle.kiosk"
             android:process=":watchdog"
             android:exported="false"
-            android:screenOrientation="userPortrait"
+            android:screenOrientation="fullUser"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
         <receiver
             android:name=".KioskAdminReceiver"

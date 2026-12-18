@@ -17,5 +17,4 @@ abstract final class KioskDefaults {
   static const footerLine = 'POWERED BY BYTEOSAURUS  |  © 2026';
 
   static const settingsPin = '578319';
-  static const maxFrameAspect = 0.72; // width/height of the portrait frame
 }

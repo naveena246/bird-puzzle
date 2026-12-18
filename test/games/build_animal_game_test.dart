@@ -7,6 +7,7 @@ import 'package:gir_puzzle/app/providers.dart';
 import 'package:gir_puzzle/core/difficulty.dart';
 import 'package:gir_puzzle/data/models/wildlife.dart';
 import 'package:gir_puzzle/games/build_animal/build_animal_game.dart';
+import 'package:gir_puzzle/games/common/birds.dart';
 import 'package:gir_puzzle/games/game_def.dart';
 import 'package:gir_puzzle/l10n/gen/app_localizations.dart';
 import 'package:gir_puzzle/shared/widgets/tray.dart';
@@ -26,18 +27,14 @@ void main() {
   final cases = <(Difficulty, int, String)>[];
   for (final d in Difficulty.values) {
     final seen = <String>{};
-    for (
-      var round = 0;
-      round < 80 && seen.length < data.animals.length;
-      round++
-    ) {
+    for (var round = 0; round < 80 && seen.length < birds.length; round++) {
       final a = GameArgs(
         difficulty: d,
         sceneIndex: 0,
         round: round,
         wildlife: data,
       );
-      final id = data.animals[(a.seed ~/ 7) % data.animals.length].id;
+      final id = birds[(a.seed ~/ 7) % birds.length].id;
       if (seen.add(id)) cases.add((d, round, id));
     }
   }
@@ -72,7 +69,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 300));
       expect(t.takeException(), isNull);
       expect(
-        find.text(data.animal(id).name.of(const Locale('en'))),
+        find.text(birdById(id).name.of(const Locale('en'))),
         findsOneWidget,
       );
       expect(find.byType(PagedTray), findsOneWidget);

@@ -10,6 +10,7 @@ import '../../core/utilities/scale.dart';
 import '../../shared/controllers/game_session.dart';
 import '../../shared/widgets/drag_host.dart';
 import '../../shared/widgets/frosted.dart';
+import '../../shared/widgets/board_tray.dart';
 import '../../shared/widgets/tray.dart';
 import 'matching_engine.dart';
 
@@ -100,16 +101,12 @@ class _MatchBoardState extends ConsumerState<MatchBoard> {
     return DragHost(
       child: LayoutBuilder(
         builder: (context, c) {
-          final pad = context.s(8);
-          final trayH = (c.maxHeight * .24).clamp(
-            context.s(110),
-            context.s(360),
-          );
-          final availH = c.maxHeight - trayH - pad * 3;
+          final split = TraySplit.of(context, c, maxH: 360);
+          final availH = split.availH;
           final gap = context.s(10);
           final cols = widget.targetCols.clamp(1, e.targets.length);
           final rowsN = (e.targets.length / cols).ceil();
-          var tw = (c.maxWidth - pad * 2 - gap * (cols - 1)) / cols;
+          var tw = (split.availW - gap * (cols - 1)) / cols;
           var th = tw / widget.targetAspect;
           if (th * rowsN + gap * (rowsN - 1) > availH) {
             th = (availH - gap * (rowsN - 1)) / rowsN;
@@ -119,89 +116,68 @@ class _MatchBoardState extends ConsumerState<MatchBoard> {
           return Stack(
             fit: StackFit.expand,
             children: [
-              Padding(
-                padding: EdgeInsets.all(pad),
-                child: Column(
+              BoardTray(
+                split: split,
+                board: Wrap(
+                  alignment: WrapAlignment.center,
+                  runAlignment: WrapAlignment.center,
+                  spacing: gap,
+                  runSpacing: gap,
                   children: [
-                    Expanded(
-                      child: Center(
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          runAlignment: WrapAlignment.center,
-                          spacing: gap,
-                          runSpacing: gap,
-                          children: [
-                            for (final t in e.targets)
-                              AnimatedContainer(
-                                key: _key(t),
-                                duration: GirDurations.medium,
-                                width: tw,
-                                height: th,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(
-                                    context.s(GirRadii.md),
+                    for (final t in e.targets)
+                      AnimatedContainer(
+                        key: _key(t),
+                        duration: GirDurations.medium,
+                        width: tw,
+                        height: th,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            context.s(GirRadii.md),
+                          ),
+                          boxShadow: flash == t
+                              ? const [
+                                  BoxShadow(
+                                    color: GirColors.gentleWrong,
+                                    blurRadius: 14,
+                                    spreadRadius: 3,
                                   ),
-                                  boxShadow: flash == t
-                                      ? const [
-                                          BoxShadow(
-                                            color: GirColors.gentleWrong,
-                                            blurRadius: 14,
-                                            spreadRadius: 3,
-                                          ),
-                                        ]
-                                      : GirShadows.soft,
-                                ),
-                                child: _wrongCue(
-                                  context,
-                                  t,
-                                  widget.targetLook(
-                                    context,
-                                    t,
-                                    tw,
-                                    th,
-                                    e.placedOn(t),
-                                  ),
-                                ),
-                              ),
-                          ],
+                                ]
+                              : GirShadows.soft,
+                        ),
+                        child: _wrongCue(
+                          context,
+                          t,
+                          widget.targetLook(context, t, tw, th, e.placedOn(t)),
                         ),
                       ),
-                    ),
-                    SizedBox(height: pad),
-                    SizedBox(
-                      height: trayH,
-                      child: TrayPanel(
-                        child: e.loose.isEmpty
-                            ? const TrayDone()
-                            : PagedTray(
-                                items: e.loose,
-                                controller: tray,
-                                rows: trayH > context.s(200) ? 2 : 1,
-                                slotBuilder: (ctx, id, slot) {
-                                  id as String;
-                                  if (id == dragging) {
-                                    return const SizedBox.shrink();
-                                  }
-                                  return DragSource(
-                                    enabled: dragging == null && !done,
-                                    sessionBuilder: (ctx) =>
-                                        _session(ctx, id, dragSize),
-                                    child: Center(
-                                      child: SizedBox.square(
-                                        dimension: slot * .94,
-                                        child: widget.dragLook(
-                                          ctx,
-                                          id,
-                                          slot * .94,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                      ),
-                    ),
                   ],
+                ),
+                tray: TrayPanel(
+                  child: e.loose.isEmpty
+                      ? const TrayDone()
+                      : PagedTray(
+                          items: e.loose,
+                          controller: tray,
+                          vertical: split.side,
+                          rows: split.rows(context),
+                          slotBuilder: (ctx, id, slot) {
+                            id as String;
+                            if (id == dragging) {
+                              return const SizedBox.shrink();
+                            }
+                            return DragSource(
+                              enabled: dragging == null && !done,
+                              sessionBuilder: (ctx) =>
+                                  _session(ctx, id, dragSize),
+                              child: Center(
+                                child: SizedBox.square(
+                                  dimension: slot * .94,
+                                  child: widget.dragLook(ctx, id, slot * .94),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                 ),
               ),
               if (note != null) _noteOverlay(context),

@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Gir Puzzle'**
+  /// **'Gir Bird Quest'**
   String get appTitle;
 
   /// No description provided for @tourismBrand.
@@ -133,7 +133,7 @@ abstract class AppLocalizations {
   /// No description provided for @tagline.
   ///
   /// In en, this message translates to:
-  /// **'Discover the wild. Solve the adventure.'**
+  /// **'Discover the wings of the wild'**
   String get tagline;
 
   /// No description provided for @startExploring.
@@ -589,7 +589,7 @@ abstract class AppLocalizations {
   /// No description provided for @game8How.
   ///
   /// In en, this message translates to:
-  /// **'Drag each animal onto its shadow.'**
+  /// **'Drag each bird onto its shadow.'**
   String get game8How;
 
   /// No description provided for @game9Title.
@@ -601,7 +601,7 @@ abstract class AppLocalizations {
   /// No description provided for @game9How.
   ///
   /// In en, this message translates to:
-  /// **'Drag each footprint to the animal that made it.'**
+  /// **'Match each pair of feet to its bird.'**
   String get game9How;
 
   /// No description provided for @game10Title.
@@ -613,19 +613,19 @@ abstract class AppLocalizations {
   /// No description provided for @game10How.
   ///
   /// In en, this message translates to:
-  /// **'Drag each animal to a place where it lives.'**
+  /// **'Drag each bird to its home.'**
   String get game10How;
 
   /// No description provided for @game11Title.
   ///
   /// In en, this message translates to:
-  /// **'Build the Animal'**
+  /// **'Build the Bird'**
   String get game11Title;
 
   /// No description provided for @game11How.
   ///
   /// In en, this message translates to:
-  /// **'Drag the pieces onto the outline to build the animal.'**
+  /// **'Drag the pieces onto the outline to build the bird.'**
   String get game11How;
 
   /// No description provided for @game12Title.
@@ -637,7 +637,7 @@ abstract class AppLocalizations {
   /// No description provided for @game12How.
   ///
   /// In en, this message translates to:
-  /// **'Drag each food to an animal that eats it.'**
+  /// **'Drag each food to the bird that eats it.'**
   String get game12How;
 
   /// No description provided for @game13Title.
@@ -649,7 +649,7 @@ abstract class AppLocalizations {
   /// No description provided for @game13How.
   ///
   /// In en, this message translates to:
-  /// **'Drag each name onto the right animal.'**
+  /// **'Drag each name onto the right bird.'**
   String get game13How;
 
   /// No description provided for @game14Title.
@@ -661,7 +661,7 @@ abstract class AppLocalizations {
   /// No description provided for @game14How.
   ///
   /// In en, this message translates to:
-  /// **'Drag each animal to where it lives in the forest.'**
+  /// **'Drag each bird to where it lives in the forest.'**
   String get game14How;
 
   /// No description provided for @comingSoon.

@@ -50,10 +50,10 @@ abstract final class KioskPlatform {
     if (kIsWeb) return;
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        await SystemChrome.setPreferredOrientations([
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-        ]);
+        // No orientation is forced here: the manifest says `fullUser`, so the
+        // device's own rotation setting decides. One kiosk is mounted in
+        // portrait and the other in landscape; the screens lay themselves out
+        // for whichever it is. See docs/kiosk.md.
         await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
       case TargetPlatform.windows:
         await windowManager.ensureInitialized();

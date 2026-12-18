@@ -6,11 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../core/audio/audio_service.dart';
 import '../../core/difficulty.dart';
-import '../../core/utilities/scale.dart';
 import '../../engines/image_puzzle/grid_engines.dart';
 import '../../engines/image_puzzle/puzzle_image.dart';
 import '../../shared/controllers/game_session.dart';
 import '../../shared/widgets/drag_host.dart';
+import '../../shared/widgets/board_tray.dart';
 import '../../shared/widgets/tray.dart';
 import '../common/grid_board.dart';
 import '../common/tile_view.dart';
@@ -87,11 +87,10 @@ class _MissingGameState extends ConsumerState<MissingGame> {
   ) {
     return LayoutBuilder(
       builder: (context, c) {
-        final pad = context.s(8);
-        final trayH = (c.maxHeight * .24).clamp(context.s(110), context.s(380));
+        final split = TraySplit.of(context, c, maxH: 380);
         final aspect = cols / rows;
-        var bw = c.maxWidth - pad * 2, bh = bw / aspect;
-        final availH = c.maxHeight - trayH - pad * 3;
+        var bw = split.availW, bh = bw / aspect;
+        final availH = split.availH;
         if (bh > availH) {
           bh = availH;
           bw = bh * aspect;
@@ -99,70 +98,55 @@ class _MissingGameState extends ConsumerState<MissingGame> {
         final crop = coverCrop(img, aspect);
         final decoyCrop = coverCrop(decoy, aspect);
         final cw = bw / cols, ch = bh / rows;
-        return Padding(
-          padding: EdgeInsets.all(pad),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: SizedBox(
-                    key: boardKey,
-                    width: bw,
-                    height: bh,
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: CustomPaint(
-                              painter: GridBoardPainter(
-                                src: img,
-                                crop: crop,
-                                cols: cols,
-                                rows: rows,
-                                shown: done
-                                    ? {for (var i = 0; i < cols * rows; i++) i}
-                                    : _shown,
-                                holeStyle: true,
-                              ),
-                            ),
-                          ),
-                        ),
-                        Positioned.fill(
-                          child: PeekOverlay(
-                            src: img,
-                            crop: crop,
-                            show: peeking,
-                          ),
-                        ),
-                      ],
+        return BoardTray(
+          split: split,
+          board: SizedBox(
+            key: boardKey,
+            width: bw,
+            height: bh,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: CustomPaint(
+                      painter: GridBoardPainter(
+                        src: img,
+                        crop: crop,
+                        cols: cols,
+                        rows: rows,
+                        shown: done
+                            ? {for (var i = 0; i < cols * rows; i++) i}
+                            : _shown,
+                        holeStyle: true,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(height: pad),
-              SizedBox(
-                height: trayH,
-                child: TrayPanel(
-                  child: PagedTray(
-                    items: engine.loose,
-                    controller: tray,
-                    rows: trayH > context.s(200) ? 2 : 1,
-                    slotBuilder: (ctx, id, slot) => _slot(
-                      ctx,
-                      id as int,
-                      slot,
-                      img,
-                      crop,
-                      decoy,
-                      decoyCrop,
-                      cw,
-                      ch,
-                    ),
-                  ),
+                Positioned.fill(
+                  child: PeekOverlay(src: img, crop: crop, show: peeking),
                 ),
+              ],
+            ),
+          ),
+          tray: TrayPanel(
+            child: PagedTray(
+              items: engine.loose,
+              controller: tray,
+              vertical: split.side,
+              rows: split.rows(context),
+              slotBuilder: (ctx, id, slot) => _slot(
+                ctx,
+                id as int,
+                slot,
+                img,
+                crop,
+                decoy,
+                decoyCrop,
+                cw,
+                ch,
               ),
-            ],
+            ),
           ),
         );
       },

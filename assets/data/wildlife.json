@@ -470,226 +470,203 @@
  ],
  "scenes": [
   {
-   "id": "lion",
-   "asset": "assets/puzzles/lion.webp",
-   "en": "Asiatic Lion",
-   "gu": "એશિયાઈ સિંહ",
-   "animals": [
-    "lion"
-   ],
-   "hi": "एशियाई सिंह"
-  },
-  {
-   "id": "leopard",
-   "asset": "assets/puzzles/leopard.jpg",
-   "en": "Indian Leopard",
-   "gu": "દીપડો",
-   "animals": [
-    "leopard"
-   ],
-   "hi": "भारतीय तेंदुआ"
-  },
-  {
-   "id": "peacock",
-   "asset": "assets/puzzles/peacock.jpg",
-   "en": "Peafowl & Chital",
-   "gu": "મોર અને ચિતલ",
-   "animals": [
-    "peafowl",
-    "chital"
-   ],
-   "hi": "मोर और चीतल"
-  },
-  {
-   "id": "river",
-   "asset": "assets/puzzles/river.jpg",
-   "en": "Mugger & Langurs",
-   "gu": "મગર અને લંગૂર",
-   "animals": [
-    "mugger",
-    "langur"
-   ],
-   "hi": "मगर और लंगूर"
-  },
-  {
-   "id": "chinkara",
-   "asset": "assets/puzzles/chinkara.jpg",
-   "en": "Chinkara (Indian Gazelle)",
-   "gu": "ચિંકારા",
-   "hi": "चिंकारा",
+   "id": "peafowl",
+   "asset": "assets/puzzles/birds/peafowl.webp",
+   "en": "Indian Peafowl",
+   "gu": "ભારતીય મોર",
+   "hi": "भारतीय मोर",
    "animals": [],
    "facts": [
     {
-     "en": "The chinkara is a small, graceful gazelle that can run very fast across dry grassland.",
-     "gu": "ચિંકારા એક નાનું, સુંદર પ્રાણી છે, જે સૂકા ઘાસિયા મેદાનમાં બહુ ઝડપથી દોડી શકે છે.",
-     "hi": "चिंकारा एक छोटा, सुंदर हिरण-जैसा जानवर है जो सूखे घास के मैदान में बहुत तेज़ दौड़ सकता है।"
+     "en": "Only the male peacock has the long, shimmering train. He fans it out to impress the peahens.",
+     "gu": "લાંબી, ચમકતી પૂંછડી ફક્ત નર મોરને હોય છે. તે ઢેલને રીઝવવા તેને ફેલાવે છે.",
+     "hi": "लंबी, चमकदार पूँछ केवल नर मोर की होती है। वह मोरनी को रिझाने के लिए उसे फैलाता है।"
     },
     {
-     "en": "Chinkara can go a long time without drinking, getting water from the plants they eat.",
-     "gu": "ચિંકારા લાંબા સમય સુધી પાણી પીધા વિના રહી શકે છે; તેઓ ખાતા છોડમાંથી પાણી મેળવે છે.",
-     "hi": "चिंकारा बिना पानी पिए लंबे समय तक रह सकते हैं; वे जो पौधे खाते हैं उन्हीं से पानी पा लेते हैं।"
+     "en": "The peacock is India's national bird, and a loud call often warns the forest of a tiger or leopard.",
+     "gu": "મોર ભારતનું રાષ્ટ્રીય પક્ષી છે, અને તેનો મોટો અવાજ ઘણી વાર જંગલને વાઘ કે દીપડાની ચેતવણી આપે છે.",
+     "hi": "मोर भारत का राष्ट्रीय पक्षी है, और उसकी तेज़ आवाज़ अक्सर जंगल को बाघ या तेंदुए की चेतावनी देती है।"
     }
    ]
   },
   {
-   "id": "chousingha",
-   "asset": "assets/puzzles/chousingha.jpg",
-   "en": "Four-horned Antelope & Hoopoe",
-   "gu": "ચૌશિંગા અને હુદહુદ",
-   "hi": "चौसिंगा और हुदहुद",
+   "id": "painted_francolin",
+   "asset": "assets/puzzles/birds/painted_francolin.webp",
+   "en": "Painted Francolin",
+   "gu": "ચિત્રિત તેતર",
+   "hi": "चित्रित तीतर",
    "animals": [],
    "facts": [
     {
-     "en": "The four-horned antelope is the only antelope with four horns. Only the males have them.",
-     "gu": "ચૌશિંગા એવું પ્રાણી છે જેને ચાર શિંગડાં હોય છે. શિંગડાં ફક્ત નરને જ હોય છે.",
-     "hi": "चौसिंगा ऐसा मृग है जिसके चार सींग होते हैं। सींग केवल नर के होते हैं।"
+     "en": "The painted francolin is a handsome ground bird with white spots all over its dark body.",
+     "gu": "ચિત્રિત તેતર જમીન પર રહેતું સુંદર પક્ષી છે, જેના કાળા શરીર પર સફેદ ટપકાં હોય છે.",
+     "hi": "चित्रित तीतर ज़मीन पर रहने वाला सुंदर पक्षी है, जिसके गहरे शरीर पर सफ़ेद बिंदियाँ होती हैं।"
     },
     {
-     "en": "It is shy and likes to stay near water in open woodland.",
-     "gu": "તે શરમાળ છે અને ખુલ્લા જંગલમાં પાણી પાસે રહેવાનું પસંદ કરે છે.",
-     "hi": "यह शर्मीला होता है और खुले जंगल में पानी के पास रहना पसंद करता है।"
+     "en": "The male calls loudly from a rock or a low bush at dawn and dusk.",
+     "gu": "નર સવારે અને સાંજે પથ્થર કે નીચી ઝાડી પરથી મોટેથી બોલે છે.",
+     "hi": "नर सुबह और शाम को चट्टान या नीची झाड़ी से ज़ोर से बोलता है।"
     }
    ]
   },
   {
-   "id": "hyena",
-   "asset": "assets/puzzles/hyena.jpg",
-   "en": "Striped Hyena",
-   "gu": "ઝરખ",
-   "hi": "धारीदार लकड़बग्घा",
-   "animals": [
-    "hyena"
-   ]
-  },
-  {
-   "id": "porcupine",
-   "asset": "assets/puzzles/porcupine.jpg",
-   "en": "Indian Crested Porcupine",
-   "gu": "શાહુડી",
-   "hi": "साही",
+   "id": "grey_francolin",
+   "asset": "assets/puzzles/birds/grey_francolin.webp",
+   "en": "Grey Francolin",
+   "gu": "રાખોડી તેતર",
+   "hi": "भूरा तीतर",
    "animals": [],
    "facts": [
     {
-     "en": "A porcupine's sharp quills warn enemies to stay away.",
-     "gu": "શાહુડીના તીક્ષ્ણ કાંટા દુશ્મનોને દૂર રહેવાની ચેતવણી આપે છે.",
-     "hi": "साही के नुकीले काँटे दुश्मनों को दूर रहने की चेतावनी देते हैं।"
+     "en": "The grey francolin has fine dark bars that hide it well among dry grass and stones.",
+     "gu": "રાખોડી તેતરના શરીર પરની બારીક કાળી પટ્ટીઓ તેને સૂકા ઘાસ અને પથ્થરોમાં સંતાડી દે છે.",
+     "hi": "भूरे तीतर के शरीर की बारीक गहरी धारियाँ उसे सूखी घास और पत्थरों के बीच छिपा देती हैं।"
     },
     {
-     "en": "Porcupines come out mostly at night to dig for roots and fruit.",
-     "gu": "શાહુડી મોટે ભાગે રાત્રે બહાર નીકળે છે અને મૂળ તથા ફળ શોધે છે.",
-     "hi": "साही ज़्यादातर रात में निकलती है और जड़ें व फल ढूँढती है।"
+     "en": "It walks and runs on the ground and flies only a short way when it is startled.",
+     "gu": "તે જમીન પર ચાલે અને દોડે છે, અને ચોંકી જાય ત્યારે જ થોડે દૂર ઊડે છે.",
+     "hi": "यह ज़मीन पर चलता और दौड़ता है, और चौंकने पर ही थोड़ी दूर उड़ता है।"
     }
    ]
   },
   {
-   "id": "rustycat",
-   "asset": "assets/puzzles/rustycat.jpg",
-   "en": "Rusty-spotted Cat",
-   "gu": "કાટરંગી ટપકાંવાળી બિલાડી",
-   "hi": "जंग-रंगी चित्तीदार बिल्ली",
+   "id": "bush_quail",
+   "asset": "assets/puzzles/birds/bush_quail.webp",
+   "en": "Jungle Bush Quail",
+   "gu": "જંગલી લાવરી",
+   "hi": "जंगली लावा",
    "animals": [],
    "facts": [
     {
-     "en": "The rusty-spotted cat is one of the smallest wild cats in the world.",
-     "gu": "કાટરંગી ટપકાંવાળી બિલાડી દુનિયાની સૌથી નાની જંગલી બિલાડીઓમાંની એક છે.",
-     "hi": "जंग-रंगी चित्तीदार बिल्ली दुनिया की सबसे छोटी जंगली बिल्लियों में से एक है।"
+     "en": "Jungle bush quails are small round birds that live in groups called coveys.",
+     "gu": "જંગલી લાવરી નાનાં ગોળમટોળ પક્ષીઓ છે, જે નાનાં ટોળાંમાં રહે છે.",
+     "hi": "जंगली लावा छोटे, गोल-मटोल पक्षी हैं जो छोटे झुंडों में रहते हैं।"
     },
     {
-     "en": "It is a good climber and hunts small animals, mostly at night.",
-     "gu": "તે સારી રીતે ચડી શકે છે અને મોટે ભાગે રાત્રે નાના પ્રાણીઓનો શિકાર કરે છે.",
-     "hi": "यह अच्छी तरह पेड़ों पर चढ़ सकती है और ज़्यादातर रात में छोटे जानवरों का शिकार करती है।"
+     "en": "When danger comes close, the whole group bursts into the air at once.",
+     "gu": "જોખમ નજીક આવે ત્યારે આખું ટોળું એકસાથે હવામાં ઊડી જાય છે.",
+     "hi": "खतरा पास आने पर पूरा झुंड एक साथ हवा में उड़ जाता है।"
     }
    ]
   },
   {
-   "id": "pangolin",
-   "asset": "assets/puzzles/pangolin.jpg",
-   "en": "Indian Pangolin",
-   "gu": "પેંગોલિન",
-   "hi": "पैंगोलिन",
+   "id": "sandgrouse",
+   "asset": "assets/puzzles/birds/sandgrouse.webp",
+   "en": "Painted Sandgrouse",
+   "gu": "ચિત્રિત રેતીતેતર",
+   "hi": "चित्रित रेत-तीतर",
    "animals": [],
    "facts": [
     {
-     "en": "A pangolin is covered in tough scales and curls into a ball when it is scared.",
-     "gu": "પેંગોલિનનું શરીર કઠણ ભીંગડાંથી ઢંકાયેલું હોય છે અને ડરે ત્યારે તે ગોળ વળી જાય છે.",
-     "hi": "पैंगोलिन का शरीर कड़े शल्कों से ढका होता है और डर लगने पर वह गोल गेंद बन जाता है।"
+     "en": "The male painted sandgrouse is more colourful than the female, with bold bands on his chest and head.",
+     "gu": "નર ચિત્રિત રેતીતેતર માદા કરતાં વધુ રંગીન હોય છે; તેની છાતી અને માથા પર જાડી પટ્ટીઓ હોય છે.",
+     "hi": "नर चित्रित रेत-तीतर मादा से ज़्यादा रंगीन होता है; उसकी छाती और सिर पर गहरी पट्टियाँ होती हैं।"
     },
     {
-     "en": "It eats ants and termites, licking them up with a long sticky tongue.",
-     "gu": "તે કીડી અને ઊધઈ ખાય છે, લાંબી ચીકણી જીભથી ચાટીને.",
-     "hi": "यह चींटियाँ और दीमक खाता है, लंबी चिपचिपी जीभ से चाटकर।"
+     "en": "Sandgrouse visit waterholes at dusk, and they can carry water to their chicks in their belly feathers.",
+     "gu": "રેતીતેતર સાંજે પાણીના ખાબોચિયે આવે છે, અને પેટના પીંછામાં બચ્ચાં માટે પાણી લઈ જઈ શકે છે.",
+     "hi": "रेत-तीतर शाम को पानी के गड्ढों पर आते हैं, और अपने पेट के पंखों में चूज़ों के लिए पानी ले जा सकते हैं।"
     }
    ]
   },
   {
-   "id": "mongoose",
-   "asset": "assets/puzzles/mongoose.jpg",
-   "en": "Mongoose",
-   "gu": "નોળિયો",
-   "hi": "नेवला",
+   "id": "green_pigeon",
+   "asset": "assets/puzzles/birds/green_pigeon.webp",
+   "en": "Yellow-footed Green Pigeon",
+   "gu": "પીળા પગવાળું હરિયલ",
+   "hi": "पीले पैरों वाला हरियल",
    "animals": [],
    "facts": [
     {
-     "en": "Mongooses are quick and clever, and often stand on their back legs to look around.",
-     "gu": "નોળિયા ઝડપી અને હોશિયાર હોય છે અને આસપાસ જોવા માટે ઘણીવાર પાછલા પગે ઊભા રહે છે.",
-     "hi": "नेवले फुर्तीले और चतुर होते हैं और आसपास देखने के लिए अक्सर पिछले पैरों पर खड़े हो जाते हैं।"
+     "en": "This green pigeon is the same colour as the leaves, so it is hard to spot high in a fig tree.",
+     "gu": "આ લીલું કબૂતર પાંદડા જેવા રંગનું હોવાથી ઊંચા વડ-પીપળામાં તેને શોધવું અઘરું છે.",
+     "hi": "यह हरा कबूतर पत्तों जैसे रंग का होता है, इसलिए ऊँचे अंजीर-बरगद के पेड़ में इसे खोजना कठिन है।"
     },
     {
-     "en": "They are famous for being brave enough to hunt snakes.",
-     "gu": "તેઓ સાપનો શિકાર કરવા જેટલા બહાદુર હોવા માટે જાણીતા છે.",
-     "hi": "वे साँपों का शिकार करने जितने बहादुर होने के लिए मशहूर हैं।"
+     "en": "It eats wild figs and other fruit, and its bright yellow feet grip the branches.",
+     "gu": "તે જંગલી અંજીર અને બીજાં ફળ ખાય છે, અને તેના પીળા પગ ડાળીને પકડી રાખે છે.",
+     "hi": "यह जंगली अंजीर और दूसरे फल खाता है, और इसके चमकीले पीले पैर टहनियों को पकड़े रखते हैं।"
     }
    ]
   },
   {
-   "id": "serpenteagle",
-   "asset": "assets/puzzles/serpenteagle.jpg",
-   "en": "Crested Serpent Eagle",
-   "gu": "કલગીવાળું સર્પ-ગરુડ",
-   "hi": "चोटीदार सर्प-गरुड़",
+   "id": "spotted_dove",
+   "asset": "assets/puzzles/birds/spotted_dove.webp",
+   "en": "Spotted Dove",
+   "gu": "ટપકાંવાળો હોલો",
+   "hi": "चित्तीदार फाख्ता",
    "animals": [],
    "facts": [
     {
-     "en": "The crested serpent eagle perches in trees and watches for snakes and lizards to hunt.",
-     "gu": "કલગીવાળું સર્પ-ગરુડ ઝાડ પર બેસીને સાપ અને ગરોળી પર નજર રાખે છે.",
-     "hi": "चोटीदार सर्प-गरुड़ पेड़ पर बैठकर साँप और छिपकलियों पर नज़र रखता है।"
+     "en": "The spotted dove has a black collar covered in white dots, like a necklace.",
+     "gu": "ટપકાંવાળા હોલાના ગળા પર સફેદ ટપકાંવાળો કાળો પટ્ટો હોય છે, જાણે હાર પહેર્યો હોય.",
+     "hi": "चित्तीदार फाख्ता के गले पर सफ़ेद बिंदियों वाला काला पट्टा होता है, जैसे कोई हार पहना हो।"
     },
     {
-     "en": "It has a loud, ringing call that carries far across the forest.",
-     "gu": "તેનો અવાજ મોટો અને ગુંજતો હોય છે, જે જંગલમાં દૂર સુધી સંભળાય છે.",
-     "hi": "इसकी आवाज़ तेज़ और गूँजती हुई होती है जो जंगल में दूर तक सुनाई देती है।"
+     "en": "It builds a small, loose nest of twigs in a tree and eats seeds from the ground.",
+     "gu": "તે ઝાડ પર ડાળખીઓનો નાનો, ઢીલો માળો બનાવે છે અને જમીન પરથી દાણા ચણે છે.",
+     "hi": "यह पेड़ पर टहनियों का छोटा, ढीला घोंसला बनाता है और ज़मीन से दाने चुगता है।"
     }
    ]
   },
   {
-   "id": "stork",
-   "asset": "assets/puzzles/stork.jpg",
-   "en": "Painted Storks",
-   "gu": "રંગીન ઢોંક",
-   "hi": "चित्रबलाक",
+   "id": "parakeet",
+   "asset": "assets/puzzles/birds/parakeet.webp",
+   "en": "Plum-headed Parakeet",
+   "gu": "જાંબલી માથાવાળો પોપટ",
+   "hi": "बैंगनी सिर वाला तोता",
    "animals": [],
    "facts": [
     {
-     "en": "Painted storks wade in shallow water and catch fish with their long bills.",
-     "gu": "રંગીન ઢોંક છીછરા પાણીમાં ચાલીને પોતાની લાંબી ચાંચથી માછલી પકડે છે.",
-     "hi": "चित्रबलाक उथले पानी में चलकर अपनी लंबी चोंच से मछलियाँ पकड़ते हैं।"
+     "en": "The male has a plum-red head that fades to blue-grey, while the female's head is soft grey.",
+     "gu": "નરનું માથું જાંબલી-લાલ હોય છે જે ભૂરા-રાખોડીમાં ફેરવાય છે, જ્યારે માદાનું માથું આછું રાખોડી હોય છે.",
+     "hi": "नर का सिर बैंगनी-लाल होता है जो नीले-धूसर में बदल जाता है, जबकि मादा का सिर हल्का धूसर होता है।"
     },
     {
-     "en": "Pink feathers and a long yellow-orange bill make them easy to recognise.",
-     "gu": "ગુલાબી પીંછાં અને લાંબી પીળી-નારંગી ચાંચથી તેમને સહેલાઈથી ઓળખી શકાય છે.",
-     "hi": "गुलाबी पंख और लंबी पीली-नारंगी चोंच से इन्हें आसानी से पहचाना जा सकता है।"
+     "en": "Plum-headed parakeets live in noisy flocks and nest in holes in tree trunks.",
+     "gu": "જાંબલી માથાવાળા પોપટ ઘોંઘાટિયાં ટોળાંમાં રહે છે અને ઝાડના થડના પોલાણમાં માળો બનાવે છે.",
+     "hi": "बैंगनी सिर वाले तोते शोर मचाते झुंडों में रहते हैं और पेड़ के तनों के कोटरों में घोंसला बनाते हैं।"
     }
    ]
   },
   {
-   "id": "herd",
-   "asset": "assets/puzzles/herd.jpg",
-   "en": "Chital Herd & Langur",
-   "gu": "ચિતલનું ટોળું અને લંગૂર",
-   "hi": "चीतल का झुंड और लंगूर",
-   "animals": [
-    "chital",
-    "langur"
+   "id": "barbet",
+   "asset": "assets/puzzles/birds/barbet.webp",
+   "en": "Coppersmith Barbet",
+   "gu": "કંસારો",
+   "hi": "छोटा बसंता",
+   "animals": [],
+   "facts": [
+    {
+     "en": "Its call sounds like a coppersmith tapping metal: tuk, tuk, tuk, tuk.",
+     "gu": "તેનો અવાજ કંસારો ધાતુ ટીપતો હોય તેવો સંભળાય છે: ટુક, ટુક, ટુક, ટુક.",
+     "hi": "इसकी आवाज़ ऐसी लगती है जैसे कोई ठठेरा धातु पीट रहा हो: टुक, टुक, टुक, टुक।"
+    },
+    {
+     "en": "It digs its nest hole in a dead branch and loves ripe figs and berries.",
+     "gu": "તે સૂકી ડાળીમાં પોતાનો માળાનો ખાડો કોતરે છે અને પાકાં અંજીર તથા બોર ખાવાનું પસંદ કરે છે.",
+     "hi": "यह सूखी टहनी में अपना घोंसले का छेद खोदता है और पके अंजीर व बेर खाना पसंद करता है।"
+    }
+   ]
+  },
+  {
+   "id": "eagle_owl",
+   "asset": "assets/puzzles/birds/eagle_owl.webp",
+   "en": "Indian Eagle-Owl",
+   "gu": "ભારતીય ગરુડ-ઘુવડ",
+   "hi": "भारतीय गरुड़-उल्लू",
+   "animals": [],
+   "facts": [
+    {
+     "en": "The eagle-owl is one of the biggest owls in India, with long ear-like tufts and bright orange eyes.",
+     "gu": "ગરુડ-ઘુવડ ભારતના સૌથી મોટા ઘુવડોમાંનું એક છે; તેને કાન જેવા લાંબા પીંછાં અને ચમકતી નારંગી આંખો હોય છે.",
+     "hi": "गरुड़-उल्लू भारत के सबसे बड़े उल्लुओं में से एक है; इसके कान जैसे लंबे पंख-गुच्छ और चमकती नारंगी आँखें होती हैं।"
+    },
+    {
+     "en": "It rests in rocky cliffs by day and hunts at night, flying almost without a sound.",
+     "gu": "તે દિવસે ખડકાળ ટેકરીઓમાં આરામ કરે છે અને રાત્રે શિકાર કરે છે, લગભગ અવાજ કર્યા વગર ઊડે છે.",
+     "hi": "यह दिन में चट्टानी पहाड़ियों में आराम करता है और रात में शिकार करता है, लगभग बिना आवाज़ किए उड़ता है।"
+    }
    ]
   }
  ]

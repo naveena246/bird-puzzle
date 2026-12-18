@@ -11,6 +11,7 @@ import '../../engines/image_puzzle/grid_engines.dart';
 import '../../engines/image_puzzle/puzzle_image.dart';
 import '../../shared/controllers/game_session.dart';
 import '../../shared/widgets/drag_host.dart';
+import '../../shared/widgets/board_tray.dart';
 import '../../shared/widgets/tray.dart';
 import '../common/grid_board.dart';
 import '../common/tile_view.dart';
@@ -80,103 +81,84 @@ class _DoubleGameState extends ConsumerState<DoubleGame> {
   ) {
     return LayoutBuilder(
       builder: (context, c) {
-        final pad = context.s(8);
-        final trayH = (c.maxHeight * .26).clamp(context.s(120), context.s(400));
+        final split = TraySplit.of(context, c, frac: .26, minH: 120, maxH: 400);
         final aspect = cols / rows;
         final gap = context.s(10);
-        var bw = (c.maxWidth - pad * 2 - gap) / 2, bh = bw / aspect;
-        final availH = c.maxHeight - trayH - pad * 3;
+        var bw = (split.availW - gap) / 2, bh = bw / aspect;
+        final availH = split.availH;
         if (bh > availH) {
           bh = availH;
           bw = bh * aspect;
         }
         final crops = [for (final i in imgs) coverCrop(i, aspect)];
         final cw = bw / cols, ch = bh / rows;
-        return Padding(
-          padding: EdgeInsets.all(pad),
-          child: Column(
+        return BoardTray(
+          split: split,
+          board: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+              for (var b = 0; b < 2; b++) ...[
+                if (b == 1) SizedBox(width: gap),
+                SizedBox(
+                  key: boardKeys[b],
+                  width: bw,
+                  height: bh,
+                  child: Stack(
                     children: [
-                      for (var b = 0; b < 2; b++) ...[
-                        if (b == 1) SizedBox(width: gap),
-                        SizedBox(
-                          key: boardKeys[b],
-                          width: bw,
-                          height: bh,
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: CustomPaint(
-                                    painter: GridBoardPainter(
-                                      src: imgs[b],
-                                      crop: crops[b],
-                                      cols: cols,
-                                      rows: rows,
-                                      shown: done
-                                          ? {
-                                              for (
-                                                var i = 0;
-                                                i < cols * rows;
-                                                i++
-                                              )
-                                                i,
-                                            }
-                                          : _shown(b),
-                                      ghost: ghost,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Positioned.fill(
-                                child: PeekOverlay(
-                                  src: imgs[b],
-                                  crop: crops[b],
-                                  show: peeking,
-                                ),
-                              ),
-                            ],
+                      Positioned.fill(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: CustomPaint(
+                            painter: GridBoardPainter(
+                              src: imgs[b],
+                              crop: crops[b],
+                              cols: cols,
+                              rows: rows,
+                              shown: done
+                                  ? {for (var i = 0; i < cols * rows; i++) i}
+                                  : _shown(b),
+                              ghost: ghost,
+                            ),
                           ),
                         ),
-                      ],
+                      ),
+                      Positioned.fill(
+                        child: PeekOverlay(
+                          src: imgs[b],
+                          crop: crops[b],
+                          show: peeking,
+                        ),
+                      ),
                     ],
                   ),
                 ),
-              ),
-              SizedBox(height: pad),
-              SizedBox(
-                height: trayH,
-                child: TrayPanel(
-                  child: PagedTray(
-                    items: engine.loose,
-                    controller: tray,
-                    rows: trayH > context.s(200) ? 2 : 1,
-                    slotBuilder: (ctx, id, slot) {
-                      id as int;
-                      if (id == draggingId) return const SizedBox.shrink();
-                      final k = (slot * .94) / (cw > ch ? cw : ch);
-                      return DragSource(
-                        enabled: draggingId == null && !done,
-                        sessionBuilder: (ctx) =>
-                            _session(ctx, id, imgs, crops, cw, ch),
-                        child: Center(
-                          child: SizedBox(
-                            width: cw * k,
-                            height: ch * k,
-                            child: _tile(id, imgs, crops),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ),
+              ],
             ],
+          ),
+          tray: TrayPanel(
+            child: PagedTray(
+              items: engine.loose,
+              controller: tray,
+              vertical: split.side,
+              rows: split.rows(context),
+              slotBuilder: (ctx, id, slot) {
+                id as int;
+                if (id == draggingId) return const SizedBox.shrink();
+                final k = (slot * .94) / (cw > ch ? cw : ch);
+                return DragSource(
+                  enabled: draggingId == null && !done,
+                  sessionBuilder: (ctx) =>
+                      _session(ctx, id, imgs, crops, cw, ch),
+                  child: Center(
+                    child: SizedBox(
+                      width: cw * k,
+                      height: ch * k,
+                      child: _tile(id, imgs, crops),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         );
       },

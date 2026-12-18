@@ -16,6 +16,7 @@ import '../controllers/picture_shuffle.dart';
 import 'brand_logo.dart';
 import 'frosted.dart';
 import 'gir_button.dart';
+import 'side_scroll.dart';
 import 'surfaces.dart';
 
 /// Wraps EVERY game with the same chrome: title sign, Gujarat Tourism brand,
@@ -188,6 +189,12 @@ class _GameShellState extends ConsumerState<GameShell> {
         if (over && !timeUp) setState(() => timeUp = true);
       },
     );
+    final size = MediaQuery.sizeOf(context);
+    final wide = size.width > size.height * 1.05;
+    final game = KeyedSubtree(
+      key: ValueKey('${widget.def.id}-${args.key}'),
+      child: widget.def.builder(args),
+    );
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -198,19 +205,23 @@ class _GameShellState extends ConsumerState<GameShell> {
         children: [
           const ForestBackdrop(imageOpacity: .22),
           SafeArea(
-            child: Column(
-              children: [
-                _header(context, l),
-                _stats(context, l, session, limit),
-                Expanded(
-                  child: KeyedSubtree(
-                    key: ValueKey('${widget.def.id}-${args.key}'),
-                    child: widget.def.builder(args),
+            child: wide
+                // Landscape: the game takes the full height on the left; the
+                // title, timer, progress and buttons stack on the right.
+                ? Row(
+                    children: [
+                      Expanded(child: game),
+                      _sidePanel(context, l, session, limit, size.width),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      _header(context, l),
+                      _stats(context, l, session, limit),
+                      Expanded(child: game),
+                      _dock(context, l, session),
+                    ],
                   ),
-                ),
-                _dock(context, l, session),
-              ],
-            ),
           ),
           if (setupOpen)
             _SetupDrawer(
@@ -310,6 +321,96 @@ class _GameShellState extends ConsumerState<GameShell> {
     );
   }
 
+  /// Landscape: the controls in a column down the right edge.
+  Widget _sidePanel(
+    BuildContext context,
+    AppLocalizations l,
+    SessionState s,
+    Duration limit,
+    double screenWidth,
+  ) {
+    final width = (screenWidth * .27).clamp(context.s(200), context.s(300));
+    return SizedBox(
+      width: width,
+      child: SideScroll(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            context.s(4),
+            context.s(8),
+            context.s(12),
+            context.s(8),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  RoundIconButton(
+                    icon: Icons.arrow_back_rounded,
+                    onPressed: _onBack,
+                    tooltip: l.back,
+                  ),
+                  const Spacer(),
+                  // The logo is the Settings button.
+                  BrandLogo(
+                    onTap: () => _paused(() => showSettingsSheet(context)),
+                    semanticLabel: l.settings,
+                  ),
+                ],
+              ),
+              SizedBox(height: context.s(6)),
+              // One line, however long the name is in the chosen language.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: WoodSign(
+                  text: widget.def.title(l),
+                  fontSize: 19,
+                  maxLines: 1,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.s(12),
+                    vertical: context.s(6),
+                  ),
+                ),
+              ),
+              SizedBox(height: context.s(8)),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: context.s(6),
+                runSpacing: context.s(6),
+                children: [
+                  _chip(
+                    context,
+                    Icons.timer_outlined,
+                    formatDuration(
+                      limit > s.elapsed ? limit - s.elapsed : Duration.zero,
+                    ),
+                    small: true,
+                  ),
+                  _chip(
+                    context,
+                    Icons.swipe_rounded,
+                    '${l.moves} ${s.moves}',
+                    small: true,
+                  ),
+                  _chip(
+                    context,
+                    Icons.speed_rounded,
+                    difficulty.label(l),
+                    small: true,
+                  ),
+                ],
+              ),
+              SizedBox(height: context.s(8)),
+              _Progress(done: s.done, total: s.total),
+              SizedBox(height: context.s(8)),
+              _dock(context, l, s, wide: true),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _stats(
     BuildContext context,
     AppLocalizations l,
@@ -347,10 +448,15 @@ class _GameShellState extends ConsumerState<GameShell> {
     );
   }
 
-  Widget _chip(BuildContext context, IconData icon, String text) => Container(
+  Widget _chip(
+    BuildContext context,
+    IconData icon,
+    String text, {
+    bool small = false,
+  }) => Container(
     padding: EdgeInsets.symmetric(
-      horizontal: context.s(10),
-      vertical: context.s(5),
+      horizontal: context.s(small ? 8 : 10),
+      vertical: context.s(small ? 3 : 5),
     ),
     decoration: BoxDecoration(
       color: const Color(0x66000000),
@@ -360,12 +466,12 @@ class _GameShellState extends ConsumerState<GameShell> {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: context.s(16), color: GirColors.gold),
+        Icon(icon, size: context.s(small ? 14 : 16), color: GirColors.gold),
         SizedBox(width: context.s(5)),
         Text(
           text,
           style: TextStyle(
-            fontSize: context.s(14),
+            fontSize: context.s(small ? 13 : 14),
             fontWeight: FontWeight.w700,
             color: GirColors.ivory,
           ),
@@ -374,81 +480,108 @@ class _GameShellState extends ConsumerState<GameShell> {
     ),
   );
 
-  Widget _dock(BuildContext context, AppLocalizations l, SessionState s) {
+  /// The hint, setup, restart and next buttons. In a row along the bottom
+  /// (portrait), or two to a row in the side panel ([wide], landscape).
+  Widget _dock(
+    BuildContext context,
+    AppLocalizations l,
+    SessionState s, {
+    bool wide = false,
+  }) {
     final limit = DifficultyRules.hintsAllowed(difficulty);
     final hintEnabled = limit == null || s.peeksUsed < limit;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        context.s(12),
-        0,
-        context.s(12),
-        context.s(10),
+    final hint = _HoldButton(
+      semantics: l.hint,
+      label: limit == null ? '' : '${limit - s.peeksUsed}',
+      icon: Icons.visibility_rounded,
+      enabled: hintEnabled && !s.completed,
+      onChanged: (on) {
+        ref.read(gameSessionProvider.notifier).peek(on);
+        if (on) ref.read(audioProvider).play(Sfx.click);
+      },
+    );
+    final setup = Semantics(
+      button: true,
+      label: l.setup,
+      child: GirButton(
+        label: '',
+        icon: Icons.tune_rounded,
+        onPressed: _openSetup,
+        style: GirButtonStyle.wood,
+        compact: true,
+        expand: true,
       ),
+    );
+    final restart = Semantics(
+      button: true,
+      label: l.restart,
+      child: GirButton(
+        label: '',
+        icon: Icons.refresh_rounded,
+        onPressed: () => _askRestart(),
+        style: GirButtonStyle.leaf,
+        compact: true,
+        expand: true,
+      ),
+    );
+    final next = Semantics(
+      button: true,
+      label: l.nextPuzzle,
+      child: GirButton(
+        label: '',
+        icon: Icons.skip_next_rounded,
+        onPressed: () => _askRestart(nextScene: true),
+        compact: true,
+        expand: wide,
+      ),
+    );
+    final gap = context.s(6);
+    final Widget buttons;
+    if (wide) {
+      final all = [if (widget.def.hasHint) hint, setup, restart, next];
+      buttons = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < all.length; i += 2) ...[
+            if (i > 0) SizedBox(height: gap),
+            Row(
+              children: [
+                Expanded(child: all[i]),
+                if (i + 1 < all.length) ...[
+                  SizedBox(width: gap),
+                  Expanded(child: all[i + 1]),
+                ],
+              ],
+            ),
+          ],
+        ],
+      );
+    } else {
+      buttons = Row(
+        children: [
+          if (widget.def.hasHint) ...[
+            Expanded(child: hint),
+            SizedBox(width: gap),
+          ],
+          Expanded(child: setup),
+          SizedBox(width: gap),
+          Expanded(child: restart),
+          SizedBox(width: gap),
+          next,
+        ],
+      );
+    }
+    return Padding(
+      padding: wide
+          ? EdgeInsets.zero
+          : EdgeInsets.fromLTRB(context.s(12), 0, context.s(12), context.s(10)),
       child: ParchmentPanel(
         padding: EdgeInsets.symmetric(
           horizontal: context.s(8),
           vertical: context.s(8),
         ),
         radius: GirRadii.xl,
-        child: Row(
-          children: [
-            if (widget.def.hasHint) ...[
-              Expanded(
-                child: _HoldButton(
-                  semantics: l.hint,
-                  label: limit == null ? '' : '${limit - s.peeksUsed}',
-                  icon: Icons.visibility_rounded,
-                  enabled: hintEnabled && !s.completed,
-                  onChanged: (on) {
-                    ref.read(gameSessionProvider.notifier).peek(on);
-                    if (on) ref.read(audioProvider).play(Sfx.click);
-                  },
-                ),
-              ),
-              SizedBox(width: context.s(6)),
-            ],
-            Expanded(
-              child: Semantics(
-                button: true,
-                label: l.setup,
-                child: GirButton(
-                  label: '',
-                  icon: Icons.tune_rounded,
-                  onPressed: _openSetup,
-                  style: GirButtonStyle.wood,
-                  compact: true,
-                  expand: true,
-                ),
-              ),
-            ),
-            SizedBox(width: context.s(6)),
-            Expanded(
-              child: Semantics(
-                button: true,
-                label: l.restart,
-                child: GirButton(
-                  label: '',
-                  icon: Icons.refresh_rounded,
-                  onPressed: () => _askRestart(),
-                  style: GirButtonStyle.leaf,
-                  compact: true,
-                  expand: true,
-                ),
-              ),
-            ),
-            SizedBox(width: context.s(6)),
-            Semantics(
-              button: true,
-              label: l.nextPuzzle,
-              child: GirButton(
-                label: '',
-                icon: Icons.skip_next_rounded,
-                onPressed: () => _askRestart(nextScene: true),
-                compact: true,
-              ),
-            ),
-          ],
-        ),
+        child: buttons,
       ),
     );
   }
@@ -574,6 +707,147 @@ class _SetupDrawerState extends State<_SetupDrawer> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final size = MediaQuery.sizeOf(context);
+    // Landscape: paintings on the left, levels on the right, so the drawer
+    // stays short enough for a wide, low screen.
+    final wide = size.width > size.height * 1.05;
+    final title = Row(
+      children: [
+        Expanded(
+          child: Text(
+            l.setup,
+            style: TextStyle(
+              fontSize: context.s(24),
+              fontWeight: FontWeight.w700,
+              color: GirColors.ivory,
+            ),
+          ),
+        ),
+        RoundIconButton(icon: Icons.close, onPressed: widget.onClose, size: 44),
+      ],
+    );
+    // Only the paintings scroll; the levels and the Play button stay on
+    // screen.
+    final pictures = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _h(context, l.pickPicture),
+        _PicturePicker(
+          scenes: widget.wildlife.scenes,
+          locale: widget.locale,
+          selected: s,
+          columns: 5,
+          onPick: (i) => setState(() => s = i),
+        ),
+      ],
+    );
+    final levels = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _h(context, l.pickLevel),
+        Wrap(
+          spacing: context.s(6),
+          runSpacing: context.s(6),
+          children: [
+            for (final lv in Difficulty.values)
+              GirButton(
+                label: widget.def.hasPieceCounts
+                    ? '${lv.label(l)} · ${DifficultyRules.jigsawPieces(lv)}'
+                    : lv.label(l),
+                onPressed: () => setState(() {
+                  d = lv;
+                  p = null;
+                }),
+                style: (d == lv && p == null)
+                    ? GirButtonStyle.gold
+                    : GirButtonStyle.glass,
+                compact: true,
+              ),
+          ],
+        ),
+        if (widget.def.hasPieceCounts) ...[
+          SizedBox(height: context.s(6)),
+          GestureDetector(
+            onTap: () => setState(() => more = !more),
+            child: Text(
+              '${more ? '▾' : '▸'} ${l.morePieces}',
+              style: TextStyle(
+                fontSize: context.s(15),
+                fontWeight: FontWeight.w700,
+                color: GirColors.sandstone,
+              ),
+            ),
+          ),
+          if (more)
+            Padding(
+              padding: EdgeInsets.only(top: context.s(6)),
+              child: Wrap(
+                spacing: context.s(6),
+                runSpacing: context.s(6),
+                children: [
+                  for (final sz in jigsawSizes)
+                    GirButton(
+                      label: '${sz.pieces}',
+                      onPressed: () => setState(() => p = sz.pieces),
+                      style: p == sz.pieces
+                          ? GirButtonStyle.gold
+                          : GirButtonStyle.glass,
+                      compact: true,
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ],
+    );
+    final apply = GirButton(
+      label: l.apply,
+      icon: Icons.play_arrow_rounded,
+      onPressed: () => widget.onApply(d, s, p),
+      expand: true,
+    );
+    final Widget body;
+    if (wide) {
+      body = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          title,
+          Flexible(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (widget.def.usesPicture) ...[
+                  Expanded(
+                    flex: 1,
+                    child: SingleChildScrollView(child: pictures),
+                  ),
+                  SizedBox(width: context.s(16)),
+                ],
+                Expanded(flex: 1, child: SingleChildScrollView(child: levels)),
+              ],
+            ),
+          ),
+          SizedBox(height: context.s(10)),
+          apply,
+        ],
+      );
+    } else {
+      body = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          title,
+          if (widget.def.usesPicture)
+            Flexible(child: SingleChildScrollView(child: pictures)),
+          levels,
+          SizedBox(height: context.s(14)),
+          apply,
+        ],
+      );
+    }
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -586,114 +860,9 @@ class _SetupDrawerState extends State<_SetupDrawer> {
             child: Material(
               type: MaterialType.transparency,
               child: FrostedPanel(
+                maxWidth: wide ? 820 : 440,
                 padding: EdgeInsets.all(context.s(16)),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l.setup,
-                            style: TextStyle(
-                              fontSize: context.s(24),
-                              fontWeight: FontWeight.w700,
-                              color: GirColors.ivory,
-                            ),
-                          ),
-                        ),
-                        RoundIconButton(
-                          icon: Icons.close,
-                          onPressed: widget.onClose,
-                          size: 44,
-                        ),
-                      ],
-                    ),
-                    // Only the paintings scroll; the levels and the Play button
-                    // below stay on screen.
-                    if (widget.def.usesPicture)
-                      Flexible(
-                        child: SingleChildScrollView(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _h(context, l.pickPicture),
-                              _PicturePicker(
-                                scenes: widget.wildlife.scenes,
-                                locale: widget.locale,
-                                selected: s,
-                                onPick: (i) => setState(() => s = i),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    _h(context, l.pickLevel),
-                    Wrap(
-                      spacing: context.s(6),
-                      runSpacing: context.s(6),
-                      children: [
-                        for (final lv in Difficulty.values)
-                          GirButton(
-                            label: widget.def.hasPieceCounts
-                                ? '${lv.label(l)} · ${DifficultyRules.jigsawPieces(lv)}'
-                                : lv.label(l),
-                            onPressed: () => setState(() {
-                              d = lv;
-                              p = null;
-                            }),
-                            style: (d == lv && p == null)
-                                ? GirButtonStyle.gold
-                                : GirButtonStyle.glass,
-                            compact: true,
-                          ),
-                      ],
-                    ),
-                    if (widget.def.hasPieceCounts) ...[
-                      SizedBox(height: context.s(6)),
-                      GestureDetector(
-                        onTap: () => setState(() => more = !more),
-                        child: Text(
-                          '${more ? '▾' : '▸'} ${l.morePieces}',
-                          style: TextStyle(
-                            fontSize: context.s(15),
-                            fontWeight: FontWeight.w700,
-                            color: GirColors.sandstone,
-                          ),
-                        ),
-                      ),
-                      if (more)
-                        Padding(
-                          padding: EdgeInsets.only(top: context.s(6)),
-                          child: Wrap(
-                            spacing: context.s(6),
-                            runSpacing: context.s(6),
-                            children: [
-                              for (final sz in jigsawSizes)
-                                GirButton(
-                                  label: '${sz.pieces}',
-                                  onPressed: () =>
-                                      setState(() => p = sz.pieces),
-                                  style: p == sz.pieces
-                                      ? GirButtonStyle.gold
-                                      : GirButtonStyle.glass,
-                                  compact: true,
-                                ),
-                            ],
-                          ),
-                        ),
-                    ],
-                    SizedBox(height: context.s(14)),
-                    GirButton(
-                      label: l.apply,
-                      icon: Icons.play_arrow_rounded,
-                      onPressed: () => widget.onApply(d, s, p),
-                      expand: true,
-                    ),
-                  ],
-                ),
+                child: body,
               ),
             ),
           ),
@@ -722,15 +891,16 @@ class _PicturePicker extends StatelessWidget {
     required this.locale,
     required this.selected,
     required this.onPick,
+    this.columns = 5,
   });
   final List<Scene> scenes;
   final Locale locale;
   final int selected;
   final ValueChanged<int> onPick;
+  final int columns;
 
   @override
   Widget build(BuildContext context) {
-    const columns = 5;
     final gap = context.s(6);
     return LayoutBuilder(
       builder: (context, c) {

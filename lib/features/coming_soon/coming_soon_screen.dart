@@ -61,52 +61,56 @@ class ComingSoonScreen extends ConsumerWidget {
                     SizedBox(width: context.s(54)),
                   ],
                 ),
-                const Spacer(),
-                ParchmentPanel(
-                  padding: EdgeInsets.all(context.s(20)),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      PaintedMedallion(
-                        crop: hubCrop(def.id),
-                        size: context.s(200),
-                        washed: true,
-                        radius: 28,
-                      ),
-                      SizedBox(height: context.s(16)),
-                      Text(
-                        l.comingSoon,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: context.s(30),
-                          fontWeight: FontWeight.w700,
-                          color: GirColors.terracotta,
+                Expanded(
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: ParchmentPanel(
+                        padding: EdgeInsets.all(context.s(20)),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            PaintedMedallion(
+                              crop: hubCrop(def.id),
+                              size: context.s(200),
+                              washed: true,
+                              radius: 28,
+                            ),
+                            SizedBox(height: context.s(16)),
+                            Text(
+                              l.comingSoon,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: context.s(30),
+                                fontWeight: FontWeight.w700,
+                                color: GirColors.terracotta,
+                              ),
+                            ),
+                            SizedBox(height: context.s(8)),
+                            Text(
+                              l.comingSoonBody,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: context.s(17),
+                                color: GirColors.earth,
+                                height: 1.25,
+                              ),
+                            ),
+                            SizedBox(height: context.s(10)),
+                            Text(
+                              def.how(l),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: context.s(14),
+                                color: GirColors.olive,
+                                height: 1.2,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      SizedBox(height: context.s(8)),
-                      Text(
-                        l.comingSoonBody,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: context.s(17),
-                          color: GirColors.earth,
-                          height: 1.25,
-                        ),
-                      ),
-                      SizedBox(height: context.s(10)),
-                      Text(
-                        def.how(l),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: context.s(14),
-                          color: GirColors.olive,
-                          height: 1.2,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-                const Spacer(),
                 GirButton(
                   label: l.backToGames,
                   icon: Icons.grid_view_rounded,

@@ -93,6 +93,99 @@ class _CompletionOverlayState extends State<CompletionOverlay>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final size = MediaQuery.sizeOf(context);
+    final wide = size.width > size.height * 1.05;
+    final Widget lead = widget.celebrate
+        ? Center(child: CelebrationTrophy(size: context.s(128)))
+        : Center(
+            child: Container(
+              width: context.s(64),
+              height: context.s(64),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0x33E8B653),
+                border: Border.all(
+                  color: GirColors.gold.withValues(alpha: .7),
+                  width: context.s(1.5),
+                ),
+              ),
+              child: Icon(
+                widget.icon,
+                color: GirColors.gold,
+                size: context.s(38),
+              ),
+            ),
+          );
+    final details = <Widget>[
+      Text(
+        widget.title ?? l.wellDone,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: context.s(26),
+          fontWeight: FontWeight.w700,
+          color: GirColors.ivory,
+          height: 1.15,
+        ),
+      ),
+      SizedBox(height: context.s(6)),
+      Text(
+        widget.message ?? l.finishHint,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: context.s(16),
+          height: 1.3,
+          color: GirColors.ivory.withValues(alpha: .86),
+        ),
+      ),
+      SizedBox(height: context.s(18)),
+      GirButton(
+        label: l.done,
+        icon: Icons.arrow_forward_rounded,
+        onPressed: _exit,
+        expand: true,
+      ),
+      if (widget.onReplay != null) ...[
+        SizedBox(height: context.s(8)),
+        GirButton(
+          label: l.replay,
+          icon: Icons.replay_rounded,
+          onPressed: _replay,
+          style: GirButtonStyle.glass,
+          expand: true,
+        ),
+      ],
+      SizedBox(height: context.s(14)),
+      AnimatedBuilder(
+        animation: _timer,
+        builder: (context, _) {
+          final left =
+              (widget.exitAfter.inMilliseconds * (1 - _timer.value) / 1000)
+                  .ceil()
+                  .clamp(0, 999);
+          return Column(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(99),
+                child: LinearProgressIndicator(
+                  value: 1 - _timer.value,
+                  minHeight: context.s(5),
+                  backgroundColor: const Color(0x33FFF8E9),
+                  valueColor: const AlwaysStoppedAnimation(GirColors.gold),
+                ),
+              ),
+              SizedBox(height: context.s(8)),
+              Text(
+                l.returningIn(left),
+                style: TextStyle(
+                  fontSize: context.s(13),
+                  color: GirColors.sandstone,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    ];
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -113,108 +206,32 @@ class _CompletionOverlayState extends State<CompletionOverlay>
                 builder: (context, v, child) =>
                     Transform.scale(scale: v, child: child),
                 child: FrostedPanel(
-                  maxWidth: 380,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (widget.celebrate)
-                        Center(child: CelebrationTrophy(size: context.s(128)))
-                      else
-                        Center(
-                          child: Container(
-                            width: context.s(64),
-                            height: context.s(64),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: const Color(0x33E8B653),
-                              border: Border.all(
-                                color: GirColors.gold.withValues(alpha: .7),
-                                width: context.s(1.5),
+                  maxWidth: wide ? 640 : 380,
+                  child: wide
+                      // Landscape: the trophy beside the words and buttons.
+                      ? Row(
+                          children: [
+                            Expanded(flex: 2, child: lead),
+                            SizedBox(width: context.s(20)),
+                            Expanded(
+                              flex: 3,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: details,
                               ),
                             ),
-                            child: Icon(
-                              widget.icon,
-                              color: GirColors.gold,
-                              size: context.s(38),
-                            ),
-                          ),
+                          ],
+                        )
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            lead,
+                            SizedBox(height: context.s(14)),
+                            ...details,
+                          ],
                         ),
-                      SizedBox(height: context.s(14)),
-                      Text(
-                        widget.title ?? l.wellDone,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: context.s(26),
-                          fontWeight: FontWeight.w700,
-                          color: GirColors.ivory,
-                          height: 1.15,
-                        ),
-                      ),
-                      SizedBox(height: context.s(6)),
-                      Text(
-                        widget.message ?? l.finishHint,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: context.s(16),
-                          height: 1.3,
-                          color: GirColors.ivory.withValues(alpha: .86),
-                        ),
-                      ),
-                      SizedBox(height: context.s(18)),
-                      GirButton(
-                        label: l.done,
-                        icon: Icons.arrow_forward_rounded,
-                        onPressed: _exit,
-                        expand: true,
-                      ),
-                      if (widget.onReplay != null) ...[
-                        SizedBox(height: context.s(8)),
-                        GirButton(
-                          label: l.replay,
-                          icon: Icons.replay_rounded,
-                          onPressed: _replay,
-                          style: GirButtonStyle.glass,
-                          expand: true,
-                        ),
-                      ],
-                      SizedBox(height: context.s(14)),
-                      AnimatedBuilder(
-                        animation: _timer,
-                        builder: (context, _) {
-                          final left =
-                              (widget.exitAfter.inMilliseconds *
-                                      (1 - _timer.value) /
-                                      1000)
-                                  .ceil()
-                                  .clamp(0, 999);
-                          return Column(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(99),
-                                child: LinearProgressIndicator(
-                                  value: 1 - _timer.value,
-                                  minHeight: context.s(5),
-                                  backgroundColor: const Color(0x33FFF8E9),
-                                  valueColor: const AlwaysStoppedAnimation(
-                                    GirColors.gold,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(height: context.s(8)),
-                              Text(
-                                l.returningIn(left),
-                                style: TextStyle(
-                                  fontSize: context.s(13),
-                                  color: GirColors.sandstone,
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
-                    ],
-                  ),
                 ),
               ),
             ),

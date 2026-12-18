@@ -10,119 +10,141 @@ import '../../core/theme/tokens.dart';
 import '../../core/utilities/scale.dart';
 import '../../engines/object_placement/placement_engine.dart';
 import '../../l10n/gen/app_localizations.dart';
-import '../../shared/art/animal_figure.dart';
 import '../../shared/controllers/game_session.dart';
 import '../../shared/widgets/ambient.dart';
 import '../../shared/widgets/drag_host.dart';
+import '../../shared/widgets/board_tray.dart';
 import '../../shared/widgets/tray.dart';
+import '../common/birds.dart';
 import '../game_def.dart';
 
 enum _Zone { woods, meadow, river }
 
+const _scene = 'assets/forest/gir_scene.webp';
+
 const _zoneRect = {
-  // Bands of the painted scene (assets/art/scenes/forest_scene.jpg): the trees
-  // and hills, the golden meadow, and the river with its bank.
-  _Zone.woods: Rect.fromLTRB(0, .12, 1, .50),
-  _Zone.meadow: Rect.fromLTRB(0, .42, 1, .76),
-  _Zone.river: Rect.fromLTRB(0, .74, 1, 1),
+  // Parts of the painted scene: the branches, nest and tree hollow; the rocks
+  // and path on the left; the stream and lotus pool on the right.
+  _Zone.woods: Rect.fromLTRB(0, 0, 1, .48),
+  _Zone.meadow: Rect.fromLTRB(0, .50, .60, 1),
+  _Zone.river: Rect.fromLTRB(.48, .62, 1, .96),
 };
 
 class _Obj {
   const _Obj(
     this.id,
-    this.group,
     this.zone,
     this.center,
     this.size, {
-    required this.animal,
-    this.also = const [],
+    required this.feet,
+    required this.shape,
   });
-  final String id, group;
+  final String id; // bird id
   final _Zone zone;
-  final Offset center; // normalised board position of the slot
-  final double size; // fraction of board width
-  final String animal;
+  final Offset center; // the perch, as fractions of the scene
+  final double size; // picture width as a fraction of board width
+  final Offset feet; // where the toes are, as fractions of the picture
+  final double shape; // picture width / height
 
-  /// Other zones it is just as happy in (the crocodile also rests on land).
-  final List<_Zone> also;
-
-  List<_Zone> get zones => [zone, ...also];
+  /// Where the picture goes on a [bw] x [bh] board so the toes meet the perch.
+  Rect rect(double bw, double bh) {
+    final w = size * bw, h = w / shape;
+    return Rect.fromLTWH(
+      center.dx * bw - feet.dx * w,
+      center.dy * bh - feet.dy * h,
+      w,
+      h,
+    );
+  }
 }
 
-// Authored in priority order: the first N are used at difficulty N. The trees,
-// bushes and rocks are part of the painted scene, so the animals are the pieces.
+// Authored in priority order: the first N are used at difficulty N. The perches
+// are measured on the scene painting and the feet on each bird's picture.
 const _pool = <_Obj>[
-  _Obj('lion', 'lion', _Zone.meadow, Offset(.50, .68), .30, animal: 'lion'),
   _Obj(
-    'mugger',
-    'mugger',
+    'peafowl',
+    _Zone.meadow,
+    Offset(0.372, 0.915),
+    0.34,
+    feet: Offset(0.18, 0.91),
+    shape: 0.948,
+  ),
+  _Obj(
+    'spotted_owlet',
+    _Zone.woods,
+    Offset(0.098, 0.426),
+    0.12,
+    feet: Offset(0.49, 0.95),
+    shape: 0.562,
+  ),
+  _Obj(
+    'parakeet',
+    _Zone.woods,
+    Offset(0.351, 0.345),
+    0.19,
+    feet: Offset(0.69, 0.57),
+    shape: 0.863,
+  ),
+  _Obj(
+    'shoveler',
     _Zone.river,
-    Offset(.48, .91),
-    .30,
-    animal: 'mugger',
-    also: [_Zone.meadow],
+    Offset(0.813, 0.936),
+    0.19,
+    feet: Offset(0.47, 0.92),
+    shape: 1.064,
   ),
   _Obj(
-    'chital',
-    'chital',
+    'barbet',
+    _Zone.woods,
+    Offset(0.446, 0.167),
+    0.16,
+    feet: Offset(0.41, 0.92),
+    shape: 0.991,
+  ),
+  _Obj(
+    'serpent_eagle',
+    _Zone.woods,
+    Offset(0.733, 0.383),
+    0.2,
+    feet: Offset(0.33, 0.93),
+    shape: 0.921,
+  ),
+  _Obj(
+    'spotted_dove',
+    _Zone.woods,
+    Offset(0.813, 0.239),
+    0.17,
+    feet: Offset(0.36, 0.92),
+    shape: 1.016,
+  ),
+  _Obj(
+    'pitta',
     _Zone.meadow,
-    Offset(.80, .73),
-    .20,
-    animal: 'chital',
+    Offset(0.247, 0.760),
+    0.17,
+    feet: Offset(0.42, 0.93),
+    shape: 0.966,
   ),
   _Obj(
-    'peafowl',
-    'peafowl',
-    _Zone.woods,
-    Offset(.50, .44),
-    .15,
-    animal: 'peafowl',
+    'osprey',
+    _Zone.river,
+    Offset(0.733, 0.768),
+    0.2,
+    feet: Offset(0.33, 0.93),
+    shape: 0.978,
   ),
   _Obj(
-    'nilgai',
-    'nilgai',
+    'eagle_owl',
     _Zone.meadow,
-    Offset(.22, .74),
-    .20,
-    animal: 'nilgai',
-  ),
-  _Obj(
-    'langur',
-    'langur',
-    _Zone.woods,
-    Offset(.60, .46),
-    .14,
-    animal: 'langur',
-  ),
-  _Obj(
-    'leopard',
-    'leopard',
-    _Zone.woods,
-    Offset(.33, .46),
-    .18,
-    animal: 'leopard',
-  ),
-  _Obj(
-    'sambar',
-    'sambar',
-    _Zone.woods,
-    Offset(.90, .47),
-    .20,
-    animal: 'sambar',
-  ),
-  _Obj('hyena', 'hyena', _Zone.meadow, Offset(.14, .60), .18, animal: 'hyena'),
-  _Obj(
-    'jackal',
-    'jackal',
-    _Zone.meadow,
-    Offset(.70, .67),
-    .15,
-    animal: 'jackal',
+    Offset(0.287, 0.577),
+    0.19,
+    feet: Offset(0.18, 0.93),
+    shape: 0.900,
   ),
 ];
 
-/// 14 · Build the Gir Forest — place animals, trees and rocks in the right
-/// part of the scene; the finished forest comes alive.
+/// 14 · Build the Gir Forest — put each bird on its perch, ground or
+/// water; the finished forest comes alive.
 class ForestGame extends ConsumerStatefulWidget {
   const ForestGame(this.args, {super.key});
   final GameArgs args;
@@ -144,7 +166,7 @@ class _ForestGameState extends ConsumerState<ForestGame>
   List<_Zone> hint = const [];
   String? zoneNote;
   bool done = false;
-  static const aspect = .78; // width / height
+  static const aspect = 941 / 1672; // the scene painting, uncropped
 
   _Obj byId(String id) => objs.firstWhere((o) => o.id == id);
 
@@ -155,12 +177,9 @@ class _ForestGameState extends ConsumerState<ForestGame>
         .clamp(1, _pool.length);
     objs = _pool.take(n).toList();
     final spots = [
-      for (final o in objs)
-        PlaceSpot(o.id, o.group, o.center, _zoneRect[o.zone]!, [
-          for (final z in o.also) _zoneRect[z]!,
-        ]),
+      for (final o in objs) PlaceSpot(o.id, o.id, o.center, _zoneRect[o.zone]!),
     ];
-    final items = [for (final o in objs) PlaceItem(o.id, o.group)];
+    final items = [for (final o in objs) PlaceItem(o.id, o.id)];
     final rnd = math.Random(widget.args.seed);
     engine = ObjectPlacementEngine(items: items..shuffle(rnd), spots: spots);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -176,7 +195,11 @@ class _ForestGameState extends ConsumerState<ForestGame>
     super.dispose();
   }
 
-  Widget _look(_Obj o) => AnimalFigure(o.animal);
+  Widget _look(_Obj o) => Image.asset(
+    birdAsset(o.id),
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.medium,
+  );
 
   String _zoneName(AppLocalizations l, _Zone z) => switch (z) {
     _Zone.woods => l.habWoodland,
@@ -191,127 +214,108 @@ class _ForestGameState extends ConsumerState<ForestGame>
     return DragHost(
       child: LayoutBuilder(
         builder: (context, c) {
-          final pad = context.s(8);
-          final trayH = (c.maxHeight * .22).clamp(
-            context.s(105),
-            context.s(340),
+          final split = TraySplit.of(
+            context,
+            c,
+            frac: .22,
+            minH: 105,
+            maxH: 340,
           );
-          final availH = c.maxHeight - trayH - pad * 3;
-          var bw = c.maxWidth - pad * 2, bh = bw / aspect;
+          final availH = split.availH;
+          var bw = split.availW, bh = bw / aspect;
           if (bh > availH) {
             bh = availH;
             bw = bh * aspect;
           }
-          return Padding(
-            padding: EdgeInsets.all(pad),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Center(
-                    child: Container(
-                      key: boardKey,
-                      width: bw,
-                      height: bh,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(context.s(14)),
-                        border: Border.all(
-                          color: const Color(0xFF3A2A1E),
-                          width: context.s(4),
-                        ),
-                        boxShadow: GirShadows.soft,
+          return BoardTray(
+            split: split,
+            board: Container(
+              key: boardKey,
+              width: bw,
+              height: bh,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(context.s(14)),
+                border: Border.all(
+                  color: const Color(0xFF3A2A1E),
+                  width: context.s(4),
+                ),
+                boxShadow: GirShadows.soft,
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: AnimatedBuilder(
+                animation: life,
+                builder: (context, _) {
+                  final placed = [
+                    for (final e in engine.placed.entries)
+                      (byId(e.value), e.key),
+                  ]..sort((a, b) => a.$1.center.dy.compareTo(b.$1.center.dy));
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // The painted Gir scene; the game never alters it.
+                      Image.asset(
+                        _scene,
+                        fit: BoxFit.cover,
+                        filterQuality: FilterQuality.medium,
                       ),
-                      clipBehavior: Clip.antiAlias,
-                      child: AnimatedBuilder(
-                        animation: life,
-                        builder: (context, _) {
-                          final t = done ? life.value : 0.0;
-                          final placed =
-                              [
-                                for (final e in engine.placed.entries)
-                                  (byId(e.value), e.key),
-                              ]..sort(
-                                (a, b) =>
-                                    a.$1.center.dy.compareTo(b.$1.center.dy),
-                              );
-                          return Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              // The painted Gir scene; the game never alters it.
-                              Image.asset(
-                                'assets/art/scenes/forest_scene.jpg',
-                                fit: BoxFit.cover,
-                                cacheWidth: 1100,
-                                filterQuality: FilterQuality.medium,
+                      for (final z in hint) _zoneHint(context, z, bw, bh, l),
+                      for (final (o, _) in placed) _placed(o, bw, bh),
+                      if (done) const AmbientLife(leaves: 10, butterflies: 4),
+                      if (peeking) _peek(context, bw, bh),
+                      if (done)
+                        Align(
+                          alignment: Alignment.topCenter,
+                          child: Container(
+                            margin: EdgeInsets.only(top: context.s(10)),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: context.s(16),
+                              vertical: context.s(6),
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xDDFFF8E9),
+                              borderRadius: BorderRadius.circular(99),
+                            ),
+                            child: Text(
+                              l.forestReady,
+                              style: TextStyle(
+                                fontSize: context.s(17),
+                                fontWeight: FontWeight.w700,
+                                color: GirColors.deepForest,
                               ),
-                              for (final z in hint)
-                                _zoneHint(context, z, bw, bh, l),
-                              for (final (o, _) in placed)
-                                _placed(o, bw, bh, t),
-                              if (done)
-                                const AmbientLife(leaves: 10, butterflies: 4),
-                              if (peeking) _peek(context, bw, bh),
-                              if (done)
-                                Align(
-                                  alignment: Alignment.topCenter,
-                                  child: Container(
-                                    margin: EdgeInsets.only(top: context.s(10)),
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: context.s(16),
-                                      vertical: context.s(6),
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xDDFFF8E9),
-                                      borderRadius: BorderRadius.circular(99),
-                                    ),
-                                    child: Text(
-                                      l.forestReady,
-                                      style: TextStyle(
-                                        fontSize: context.s(17),
-                                        fontWeight: FontWeight.w700,
-                                        color: GirColors.deepForest,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(height: pad),
-                SizedBox(
-                  height: trayH,
-                  child: TrayPanel(
-                    child: engine.loose.isEmpty
-                        ? const TrayDone()
-                        : PagedTray(
-                            items: [for (final i in engine.loose) i.id],
-                            controller: tray,
-                            rows: trayH > context.s(190) ? 2 : 1,
-                            slotBuilder: (ctx, id, slot) {
-                              id as String;
-                              if (id == dragging) {
-                                return const SizedBox.shrink();
-                              }
-                              final o = byId(id);
-                              return DragSource(
-                                enabled: dragging == null && !done,
-                                sessionBuilder: (ctx) =>
-                                    _session(ctx, o, bw, bh),
-                                child: Center(
-                                  child: SizedBox.square(
-                                    dimension: slot * .94,
-                                    child: _look(o),
-                                  ),
-                                ),
-                              );
-                            },
+                            ),
                           ),
-                  ),
-                ),
-              ],
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
+            tray: TrayPanel(
+              child: engine.loose.isEmpty
+                  ? const TrayDone()
+                  : PagedTray(
+                      items: [for (final i in engine.loose) i.id],
+                      controller: tray,
+                      vertical: split.side,
+                      rows: split.rows(context, twoRowsFrom: 190),
+                      slotBuilder: (ctx, id, slot) {
+                        id as String;
+                        if (id == dragging) {
+                          return const SizedBox.shrink();
+                        }
+                        final o = byId(id);
+                        return DragSource(
+                          enabled: dragging == null && !done,
+                          sessionBuilder: (ctx) => _session(ctx, o, bw, bh),
+                          child: Center(
+                            child: SizedBox.square(
+                              dimension: slot * .94,
+                              child: _look(o),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
             ),
           );
         },
@@ -373,12 +377,8 @@ class _ForestGameState extends ConsumerState<ForestGame>
           for (final i in engine.loose)
             () {
               final o = byId(i.id);
-              final s = o.size * bw;
-              return Positioned(
-                left: o.center.dx * bw - s / 2,
-                top: o.center.dy * bh - s,
-                width: s,
-                height: s,
+              return Positioned.fromRect(
+                rect: o.rect(bw, bh),
                 child: Opacity(opacity: .55, child: _look(o)),
               );
             }(),
@@ -387,22 +387,17 @@ class _ForestGameState extends ConsumerState<ForestGame>
     );
   }
 
-  Widget _placed(_Obj o, double bw, double bh, double t) {
-    final s = o.size * bw;
-    final bob = done ? math.sin((t + o.center.dx) * math.pi * 2) * 3 : 0.0;
-    return Positioned(
+  Widget _placed(_Obj o, double bw, double bh) {
+    return Positioned.fromRect(
       key: ValueKey(o.id),
-      left: o.center.dx * bw - s / 2,
-      top: o.center.dy * bh - s + bob,
-      width: s,
-      height: s,
+      rect: o.rect(bw, bh),
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: .6, end: 1),
         duration: GirDurations.slow,
         curve: Curves.elasticOut,
         builder: (context, v, child) => Transform.scale(
           scale: v,
-          alignment: Alignment.bottomCenter,
+          alignment: FractionalOffset(o.feet.dx, o.feet.dy),
           child: child,
         ),
         child: _look(o),
@@ -413,14 +408,14 @@ class _ForestGameState extends ConsumerState<ForestGame>
   DragSession _session(BuildContext context, _Obj o, double bw, double bh) {
     final audio = ref.read(audioProvider);
     audio.play(Sfx.pickup);
-    final size = o.size * bw;
+    final size = o.rect(bw, bh).size;
     setState(() {
       dragging = o.id;
-      hint = o.zones;
+      hint = [o.zone];
     });
     return DragSession(
       feedback: _look(o),
-      feedbackSize: Size.square(size),
+      feedbackSize: size,
       onDrop: (global) {
         final box = boardKey.currentContext?.findRenderObject() as RenderBox?;
         final back = tray.centerOf(o.id);
@@ -436,19 +431,16 @@ class _ForestGameState extends ConsumerState<ForestGame>
           audio.play(Sfx.wrong);
           return DropOutcome(settleTo: back);
         }
-        final slotObj = byId(spot.id);
-        final target = box.localToGlobal(
-          Offset(
-            slotObj.center.dx * bw,
-            slotObj.center.dy * bh - o.size * bw / 2,
-          ),
-        );
+        final target = box.localToGlobal(byId(spot.id).rect(bw, bh).center);
         return DropOutcome(
           settleTo: target,
           onSettled: () {
             audio.play(Sfx.snap);
-            final sound = widget.args.wildlife.animal(o.animal).sound;
-            if (sound != null) audio.playAnimal(sound);
+            // The peafowl is the only one of these birds with a recording.
+            if (o.id == 'peafowl') {
+              final sound = widget.args.wildlife.animal(o.id).sound;
+              if (sound != null) audio.playAnimal(sound);
+            }
             if (!mounted) return;
             setState(() {});
             session.setProgress(engine.progress);

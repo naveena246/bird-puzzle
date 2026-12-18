@@ -10,15 +10,16 @@ import '../../core/audio/audio_service.dart';
 import '../../core/difficulty.dart';
 import '../../core/utilities/scale.dart';
 import '../../engines/object_placement/placement_engine.dart';
-import '../../shared/art/animal_figure.dart';
 import '../../shared/controllers/game_session.dart';
 import '../../shared/widgets/drag_host.dart';
 import '../../shared/widgets/surfaces.dart';
+import '../../shared/widgets/board_tray.dart';
 import '../../shared/widgets/tray.dart';
+import '../common/birds.dart';
 import '../game_def.dart';
 import 'animal_cut.dart';
 
-/// 11 · Build the Animal — the watercolour cut-out of a wildlife animal is
+/// 11 · Build the Bird — the watercolour cut-out of a bird is
 /// cut into pieces; drag them back onto its outline. The pieces are the
 /// artist's painting itself, never redrawn, so the finished animal is the
 /// same one seen in the other games. The animal's name is shown above.
@@ -70,16 +71,12 @@ class _BuildAnimalGameState extends ConsumerState<BuildAnimalGame>
   @override
   void initState() {
     super.initState();
-    final all = [
-      for (final a in widget.args.wildlife.animals)
-        if (paintedAnimals.contains(a.id)) a.id,
-    ];
-    animalId = all[(widget.args.seed ~/ 7) % all.length];
+    animalId = birds[(widget.args.seed ~/ 7) % birds.length].id;
     _load();
   }
 
   Future<void> _load() async {
-    final data = await rootBundle.load('assets/art/animals/$animalId.png');
+    final data = await rootBundle.load(birdAsset(animalId));
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
     final img = (await codec.getNextFrame()).image;
     final bytes = (await img.toByteData())!;
@@ -123,89 +120,70 @@ class _BuildAnimalGameState extends ConsumerState<BuildAnimalGame>
       return const Center(child: CircularProgressIndicator());
     }
     final locale = Localizations.localeOf(context);
-    final name = widget.args.wildlife.animal(animalId).name.of(locale);
+    final name = birdById(animalId).name.of(locale);
     final peeking = ref.watch(gameSessionProvider.select((s) => s.peeking));
     final outline = peeking ? .85 : _outlineAlpha(widget.args.difficulty);
     final placed = eng.placed.keys.toSet();
     return DragHost(
       child: LayoutBuilder(
         builder: (context, c) {
-          final pad = context.s(8);
           final signH = context.s(52);
-          final trayH = (c.maxHeight * .24).clamp(
-            context.s(110),
-            context.s(360),
-          );
-          final side = math.min(
-            c.maxWidth - pad * 2,
-            c.maxHeight - trayH - signH - pad * 4,
-          );
+          final split = TraySplit.of(context, c, extraH: signH + context.s(8));
+          final side = math.min(split.availW, split.availH);
           final k = side / math.max(art.width, art.height); // px per image px
-          return Padding(
-            padding: EdgeInsets.all(pad),
-            child: Column(
-              children: [
-                // The animal's name, always on show.
-                SizedBox(
-                  height: signH,
-                  child: Center(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: WoodSign(text: name, fontSize: 24, maxLines: 1),
-                    ),
-                  ),
+          return BoardTray(
+            split: split,
+            // The animal's name, always on show.
+            header: SizedBox(
+              height: signH,
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: WoodSign(text: name, fontSize: 24, maxLines: 1),
                 ),
-                SizedBox(height: pad),
-                Expanded(
-                  child: Center(
-                    child: ParchmentPanel(
-                      padding: EdgeInsets.zero,
-                      color: const Color(0xFFEFE0B8),
-                      child: SizedBox.square(
-                        key: boardKey,
-                        dimension: side,
-                        child: AnimatedBuilder(
-                          animation: cheer,
-                          builder: (context, _) => Transform.scale(
-                            scale: 1 + .06 * math.sin(cheer.value * math.pi),
-                            child: CustomPaint(
-                              size: Size.square(side),
-                              painter: _BoardPainter(
-                                img,
-                                art,
-                                [
-                                  for (final p in pieces)
-                                    if (placed.contains(p.id)) p,
-                                ],
-                                silhouette: Color.lerp(
-                                  const Color(0xFFEFE0B8),
-                                  const Color(0xFF3C281C),
-                                  outline,
-                                )!,
-                              ),
-                            ),
-                          ),
-                        ),
+              ),
+            ),
+            board: ParchmentPanel(
+              padding: EdgeInsets.zero,
+              color: const Color(0xFFEFE0B8),
+              child: SizedBox.square(
+                key: boardKey,
+                dimension: side,
+                child: AnimatedBuilder(
+                  animation: cheer,
+                  builder: (context, _) => Transform.scale(
+                    scale: 1 + .06 * math.sin(cheer.value * math.pi),
+                    child: CustomPaint(
+                      size: Size.square(side),
+                      painter: _BoardPainter(
+                        img,
+                        art,
+                        [
+                          for (final p in pieces)
+                            if (placed.contains(p.id)) p,
+                        ],
+                        silhouette: Color.lerp(
+                          const Color(0xFFEFE0B8),
+                          const Color(0xFF3C281C),
+                          outline,
+                        )!,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(height: pad),
-                SizedBox(
-                  height: trayH,
-                  child: TrayPanel(
-                    child: eng.loose.isEmpty
-                        ? const TrayDone()
-                        : PagedTray(
-                            items: [for (final i in eng.loose) i.id],
-                            controller: tray,
-                            rows: trayH > context.s(200) ? 2 : 1,
-                            slotBuilder: (ctx, id, slot) =>
-                                _slot(ctx, id as String, slot, k, side, img),
-                          ),
-                  ),
-                ),
-              ],
+              ),
+            ),
+            tray: TrayPanel(
+              child: eng.loose.isEmpty
+                  ? const TrayDone()
+                  : PagedTray(
+                      items: [for (final i in eng.loose) i.id],
+                      controller: tray,
+                      vertical: split.side,
+                      rows: split.rows(context),
+                      slotBuilder: (ctx, id, slot) =>
+                          _slot(ctx, id as String, slot, k, side, img),
+                    ),
             ),
           );
         },
