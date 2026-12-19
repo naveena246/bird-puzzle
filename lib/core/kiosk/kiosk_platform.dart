@@ -59,7 +59,7 @@ abstract final class KioskPlatform {
         await windowManager.ensureInitialized();
         const options = WindowOptions(
           titleBarStyle: TitleBarStyle.hidden,
-          backgroundColor: Color(0xFF173126),
+          backgroundColor: Color(0xFF0F2C4D),
         );
         await windowManager.waitUntilReadyToShow(options, () async {
           await windowManager.setFullScreen(true);

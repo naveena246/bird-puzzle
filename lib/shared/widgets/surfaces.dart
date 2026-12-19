@@ -67,7 +67,7 @@ class WoodSign extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0x80101C15),
+        color: const Color(0x800E1E33),
         borderRadius: BorderRadius.circular(context.s(16)),
         border: Border.all(
           color: const Color(0x40FFF8E9),
@@ -117,7 +117,7 @@ class ForestBackdrop extends StatelessWidget {
             colors: [
               GirColors.forestDark,
               GirColors.deepForest,
-              Color(0xFF1F3F2E),
+              Color(0xFF173F66),
             ],
           ),
         ),
@@ -127,11 +127,12 @@ class ForestBackdrop extends StatelessWidget {
             // Alpha applied while drawing the image. An Opacity widget here made
             // the GPU draw the whole screen into a spare buffer every frame.
             Image.asset(
-              'assets/puzzles/birds/peafowl.webp',
+              // Already tinted sky blue: tinting it live costs every frame.
+              'assets/puzzles/backdrop_sky.webp',
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
               gaplessPlayback: true,
-              cacheWidth: 900,
+              cacheWidth: 1440,
               opacity: AlwaysStoppedAnimation(imageOpacity),
             ),
             const DecoratedBox(
@@ -139,7 +140,7 @@ class ForestBackdrop extends StatelessWidget {
                 gradient: RadialGradient(
                   center: Alignment.center,
                   radius: 1.1,
-                  colors: [Color(0x00000000), Color(0x99061510)],
+                  colors: [Color(0x00000000), Color(0x99061428)],
                 ),
               ),
             ),

@@ -57,7 +57,7 @@ class _GirButtonState extends State<GirButton> {
       GirColors.sandstone,
     ),
     GirButtonStyle.glass => (
-      const Color(0x66101C15),
+      const Color(0x660E1E33),
       GirColors.ivory,
       const Color(0x40FFF8E9),
     ),
@@ -198,8 +198,8 @@ class _RoundIconButtonState extends State<RoundIconButton> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: _down
-                      ? const Color(0xAA101C15)
-                      : const Color(0x80101C15),
+                      ? const Color(0xAA0E1E33)
+                      : const Color(0x800E1E33),
                   border: Border.all(
                     color: const Color(0x55FFF8E9),
                     width: context.s(1.2),

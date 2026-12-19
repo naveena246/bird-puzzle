@@ -135,7 +135,7 @@ class RestingNotice extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return ColoredBox(
-      color: const Color(0xFF173126),
+      color: const Color(0xFF0F2C4D),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(32),

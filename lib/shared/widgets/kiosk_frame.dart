@@ -18,7 +18,7 @@ class KioskFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: const Color(0xFF0D1B14),
+      color: const Color(0xFF0A1A2E),
       child: LayoutBuilder(
         builder: (context, c) {
           final factor = Scale.forWidth(math.min(c.maxWidth, c.maxHeight));

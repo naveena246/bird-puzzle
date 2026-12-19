@@ -160,7 +160,7 @@ void _marks(Canvas c, JigsawGeometry g, int rows, int cols) {
     ..style = PaintingStyle.stroke
     ..strokeWidth = 3
     ..strokeJoin = StrokeJoin.round
-    ..color = const Color(0x66203018);
+    ..color = const Color(0x66182A45);
   final light = Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = 1.5
@@ -413,7 +413,7 @@ Widget _wash(PaintedCrop crop, {double blur = 0, double scrim = 0}) {
     fit: StackFit.expand,
     children: [
       w,
-      if (scrim > 0) ColoredBox(color: Color.fromRGBO(20, 35, 22, scrim)),
+      if (scrim > 0) ColoredBox(color: Color.fromRGBO(18, 32, 52, scrim)),
     ],
   );
 }

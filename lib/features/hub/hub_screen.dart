@@ -385,7 +385,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                // Soft green glow behind the deck, for depth.
+                // Soft blue glow behind the deck, for depth.
                 Positioned.fill(
                   child: IgnorePointer(
                     child: DecoratedBox(
@@ -394,9 +394,9 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                           center: Alignment.center,
                           radius: .72,
                           colors: [
-                            const Color(0x663C7A52),
-                            const Color(0x223C7A52),
-                            const Color(0x003C7A52),
+                            const Color(0x663C7FB8),
+                            const Color(0x223C7FB8),
+                            const Color(0x003C7FB8),
                           ],
                           stops: const [0, .55, 1],
                         ),
@@ -446,7 +446,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0x22000000), Color(0x99081510)],
+              colors: [Color(0x22000000), Color(0x9907152A)],
             ),
           ),
         ),
@@ -689,7 +689,7 @@ class _DeckCard extends StatelessWidget {
         shadows: [
           // Green halo: strong on the focused card, faint on its neighbours.
           BoxShadow(
-            color: Color.fromRGBO(60, 122, 82, .3 + .55 * focus),
+            color: Color.fromRGBO(60, 127, 184, .3 + .55 * focus),
             blurRadius: 26 + 30 * focus,
             spreadRadius: 1 + 5 * focus,
           ),
@@ -706,7 +706,7 @@ class _DeckCard extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: Color.fromRGBO(8, 21, 16, shade),
+                color: Color.fromRGBO(8, 20, 40, shade),
                 borderRadius: BorderRadius.circular(23),
               ),
             ),
@@ -745,7 +745,7 @@ class _JigsawMarks extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.2
       ..strokeJoin = StrokeJoin.round
-      ..color = const Color(0x66203018);
+      ..color = const Color(0x66182A45);
     final light = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6
@@ -815,7 +815,7 @@ class _Arrow extends StatelessWidget {
 
 enum _HubView { deck, list, tile }
 
-const _glass = Color(0x8A101C15);
+const _glass = Color(0x8A0E1E33);
 const _glassEdge = Color(0x4DFFF8E9);
 
 /// Frosted glass: the background behind it is blurred, with a pale haze and
@@ -1264,7 +1264,7 @@ class _Number extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: const Color(0x99173126),
+      color: const Color(0x990F2C4D),
       borderRadius: BorderRadius.circular(GirRadii.pill),
     ),
     child: Padding(

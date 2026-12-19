@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Decodes a bundled image once. Large images are scaled down to [maxSide]
 /// wide; smaller ones keep their own size (they are never blown up, which
 /// would only cost memory).
-Future<ui.Image> decodePuzzleImage(String asset, {int maxSide = 1200}) async {
+Future<ui.Image> decodePuzzleImage(String asset, {int maxSide = 1600}) async {
   final data = await rootBundle.load(asset);
   final buffer = await ui.ImmutableBuffer.fromUint8List(
     data.buffer.asUint8List(),
@@ -22,7 +22,7 @@ Future<ui.Image> decodePuzzleImage(String asset, {int maxSide = 1200}) async {
   return frame.image;
 }
 
-/// Cache keyed by asset path (14 bundled paintings, each at most 1200 px wide).
+/// Cache keyed by asset path (14 bundled paintings, each at most 1600 px wide).
 final puzzleImageProvider = FutureProvider.family<ui.Image, String>(
   (ref, asset) => decodePuzzleImage(asset),
 );

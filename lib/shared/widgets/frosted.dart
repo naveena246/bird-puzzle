@@ -28,7 +28,7 @@ class FrostedBackdrop extends StatelessWidget {
     final lite = PerfScope.liteOf(context);
     // Light mode: no full-screen blur, a slightly darker dim instead.
     final shade = ColoredBox(
-      color: Color.fromRGBO(6, 16, 12, lite ? (dim + .22).clamp(0, .85) : dim),
+      color: Color.fromRGBO(6, 14, 28, lite ? (dim + .22).clamp(0, .85) : dim),
       child: child ?? const SizedBox.expand(),
     );
     return ClipRect(
@@ -86,7 +86,7 @@ class FrostedPanel extends StatelessWidget {
     final glass = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: r,
-        color: lite ? const Color(0xEB081510) : const Color(0x66081510),
+        color: lite ? const Color(0xEB07152A) : const Color(0x6607152A),
       ),
       child: body,
     );

@@ -143,8 +143,8 @@ class WelcomeScreen extends ConsumerWidget {
               colors: [
                 Color(0x33000000),
                 Color(0x00000000),
-                Color(0xB3081510),
-                Color(0xEE081510),
+                Color(0xB307152A),
+                Color(0xEE07152A),
               ],
             ),
           ),

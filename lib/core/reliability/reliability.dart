@@ -112,7 +112,7 @@ class BrokenPlaceholder extends StatelessWidget {
   const BrokenPlaceholder({super.key});
   @override
   Widget build(BuildContext context) =>
-      const ColoredBox(color: Color(0xFF173126), child: SizedBox.expand());
+      const ColoredBox(color: Color(0xFF0F2C4D), child: SizedBox.expand());
 }
 
 /// Drops any saved setting whose type is wrong (a damaged or foreign file), so

@@ -117,7 +117,7 @@ void main() {
     },
   );
 
-  // Every painting decodes, at its own size (never blown up past 1200 px).
+  // Every painting decodes, at its own size (never wider than 1600 px).
   testWidgets('all 10 paintings decode at a sensible size', (t) async {
     final data = WildlifeData.fromJson(
       jsonDecode(readFile('assets/data/wildlife.json')) as Map<String, dynamic>,
@@ -125,7 +125,7 @@ void main() {
     await t.runAsync(() async {
       for (final scene in data.scenes) {
         final img = await decodePuzzleImage(scene.asset);
-        expect(img.width, inInclusiveRange(600, 1200), reason: scene.asset);
+        expect(img.width, inInclusiveRange(600, 1600), reason: scene.asset);
         expect(img.height / img.width, closeTo(1.5, .02), reason: scene.asset);
         img.dispose();
       }

@@ -489,7 +489,17 @@ String _twoLines(String name) {
 
 /// One font size for every name chip of width [chip]: the largest at which the
 /// longest bird name in this language still fits.
-double _nameFontSize(TextStyle style, Locale locale, double chip) {
+double _nameFontSize(TextStyle style, Locale locale, double chip) =>
+    _nameSizes.putIfAbsent((
+      style,
+      locale,
+      chip,
+    ), () => _measureNames(style, locale, chip));
+
+/// Measuring lays out every name, so each answer is kept.
+final _nameSizes = <(TextStyle, Locale, double), double>{};
+
+double _measureNames(TextStyle style, Locale locale, double chip) {
   var size = chip * .19;
   // Inside the chip's padding and border.
   final maxWidth = chip * .88 - 6, maxHeight = chip * .62 - 6;
